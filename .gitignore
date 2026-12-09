@@ -2,3 +2,14 @@
 build/
 
 bin/
+
+# Crystal Kodesh: never commit signing keys, build output or local tooling state
+*.der
+*.pem
+developer_key*
+*.prg
+*.iq
+*.prg.debug.xml
+.env
+.vscode/
+screenshots/
