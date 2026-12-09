@@ -1,10 +1,10 @@
 # Build/test environment for Connect IQ (monkeyc + headless simulator).
-FROM ubuntu:22.04
+FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       openjdk-17-jre-headless ca-certificates curl unzip openssl xvfb x11-utils imagemagick \
-      libwebkit2gtk-4.0-37 libusb-1.0-0 libsm6 libxext6 libxrender1 libgtk-3-0 libjpeg-turbo8 \
-      xdotool \
+      libwebkit2gtk-4.1-0 libusb-1.0-0 libsm6 libxext6 libxrender1 libgtk-3-0 libjpeg-turbo8 \
+      xdotool python3-pil fonts-noto-core tzdata \
     && rm -rf /var/lib/apt/lists/*
 # Community SDK manager CLI (lindell/connect-iq-sdk-manager-cli, Apache-2.0), pinned release + checksum check.
 ARG CIQ_CLI_VER=0.8.4

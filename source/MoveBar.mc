@@ -63,7 +63,7 @@ class MoveBar extends Ui.Drawable {
 
 	(:unbuffered)
 	function draw(dc) {
-		if (getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) {
+		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Crystal Kodesh: hidden on erev Shabbat.
 			return;
 		}
 
@@ -82,7 +82,7 @@ class MoveBar extends Ui.Drawable {
 	
 	(:buffered)
 	function draw(dc) {
-		if (getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) {
+		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Crystal Kodesh: hidden on erev Shabbat.
 			return;
 		}
 

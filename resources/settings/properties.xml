@@ -1,5 +1,19 @@
 <properties>
 
+	<!-- Crystal Kodesh -->
+	<property id="KodeshEnabled" type="boolean">true</property>
+	<property id="KodeshLanguage" type="number">0</property>
+	<property id="KodeshLocationMode" type="number">0</property>
+	<property id="KodeshCity" type="number">0</property>
+	<property id="KodeshLat" type="float">31.778</property>
+	<property id="KodeshLon" type="float">35.2354</property>
+	<property id="KodeshCandleMinutes" type="number">-1</property>
+	<property id="KodeshShemaOpinion" type="number">0</property>
+	<property id="KodeshExitMethod" type="number">0</property>
+	<property id="KodeshExitMinutes" type="number">40</property>
+	<property id="KodeshDiaspora" type="boolean">false</property>
+	<property id="KodeshShowCandles" type="boolean">true</property>
+
 	<property id="AppVersion" type="string">2.7.1</property>
 
 	<property id="Theme" type="number">0</property>

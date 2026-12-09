@@ -1,0 +1,2 @@
+# Debug-only extra sources (fake clock/settings for screenshots). Used by tools/docker/shot.sh.
+base.sourcePath = $(base.sourcePath);debug-source

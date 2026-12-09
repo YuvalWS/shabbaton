@@ -1,5 +1,41 @@
 <strings>
 
+	<!-- Crystal Kodesh settings -->
+	<string id="KodeshEnabledTitle">Shabbat/Yom Tov face (automatic)</string>
+	<string id="KodeshLanguageTitle">Shabbat face language</string>
+	<string id="KodeshHebrew">Hebrew</string>
+	<string id="KodeshEnglish">English</string>
+	<string id="KodeshLocationModeTitle">Location for zmanim</string>
+	<string id="KodeshLocationGps">Watch's last known position (city as fallback)</string>
+	<string id="KodeshLocationCity">City below only</string>
+	<string id="KodeshCityTitle">City</string>
+	<string id="KodeshCity0">Jerusalem</string>
+	<string id="KodeshCity1">Tel Aviv</string>
+	<string id="KodeshCity2">Haifa</string>
+	<string id="KodeshCity3">Beer Sheva</string>
+	<string id="KodeshCity4">Petah Tikva</string>
+	<string id="KodeshCity5">Netanya</string>
+	<string id="KodeshCity6">Ashdod</string>
+	<string id="KodeshCity7">Modiin</string>
+	<string id="KodeshCity8">Rishon LeZion</string>
+	<string id="KodeshCity9">Eilat</string>
+	<string id="KodeshCityCustom">Custom (latitude/longitude below)</string>
+	<string id="KodeshLatTitle">Custom latitude (north +)</string>
+	<string id="KodeshLonTitle">Custom longitude (east +)</string>
+	<string id="KodeshCandleMinutesTitle">Candle lighting: minutes before sunset (-1 = city default)</string>
+	<string id="KodeshShemaTitle">Sof zman kriat shema</string>
+	<string id="KodeshShemaGra">GRA</string>
+	<string id="KodeshShemaMga">Magen Avraham (72 min)</string>
+	<string id="KodeshShemaBoth">Both</string>
+	<string id="KodeshExitTitle">Shabbat/Chag ends at</string>
+	<string id="KodeshExit85">Tzeit 8.5 degrees</string>
+	<string id="KodeshExit7083">Tzeit 7.083 degrees</string>
+	<string id="KodeshExitMinutes">Fixed minutes after sunset</string>
+	<string id="KodeshExitRt">Rabbeinu Tam (72 min)</string>
+	<string id="KodeshExitMinutesTitle">Minutes after sunset (for fixed minutes)</string>
+	<string id="KodeshDiasporaTitle">Diaspora (2-day Yom Tov)</string>
+	<string id="KodeshShowCandlesTitle">Show candle lighting on erev Shabbat/Yom Tov</string>
+
 	<string id="AppName">Crystal Kodesh</string>
 	<string id="AppVersionTitle">App Version</string>
 

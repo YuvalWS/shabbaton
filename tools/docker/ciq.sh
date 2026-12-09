@@ -12,7 +12,7 @@ if [ ! -f "$KEY" ]; then
 fi
 mkdir -p /work/bin
 case "$1" in
-  build) monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/CrystalKodesh.prg -y "$KEY" -w ;;
+  build) monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/CrystalKodesh.prg -y "$KEY" -w -r ;;
   test)  monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/CrystalKodeshTest.prg -y "$KEY" -t
          Xvfb :1 -screen 0 1024x768x24 >/dev/null 2>&1 & export DISPLAY=:1; sleep 1
          simulator >/dev/null 2>&1 & sleep 6

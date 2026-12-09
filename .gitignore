@@ -13,3 +13,4 @@ developer_key*
 .env
 .vscode/
 screenshots/
+tools/debug-source/
