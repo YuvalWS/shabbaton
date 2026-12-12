@@ -10,12 +10,13 @@ mkdir -p /work/tools/debug-source /work/screenshots /work/bin
   echo 'import Toybox.Lang;'
   echo 'var kodeshDebugStart = Toybox.Time.now().value();'
   echo "function kodeshDebugNow() as Number { return $NOW + (Toybox.Time.now().value() - kodeshDebugStart); }"
+  echo 'function kodeshDebugMem() as Void { var s = Toybox.System.getSystemStats(); Toybox.System.println("mem " + s.usedMemory + "/" + s.totalMemory); }'
   echo 'function kodeshDebugProp(key as String) {'
   for kv in "$@"; do k=${kv%%=*}; v=${kv#*=}; echo "  if (key.equals(\"$k\")) { return $v; }"; done
   echo '  return null;'
   echo '}'
 } > /work/tools/debug-source/DebugNow.mc
-monkeyc -f "/work/monkey.jungle;/work/tools/debug.jungle" -d fenix6xpro -o /work/bin/Debug.prg -y /work/developer_key.der -w 2>&1 | grep -v "WARNING" || true
+monkeyc -f "/work/monkey.jungle;/work/tools/debug.jungle${EXTRA_JUNGLE:+;$EXTRA_JUNGLE}" -d fenix6xpro -o /work/bin/Debug.prg -y /work/developer_key.der -w 2>&1 | grep -v "WARNING" || true
 export LIBGL_ALWAYS_SOFTWARE=1 WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 GDK_BACKEND=x11
 Xvfb :1 -screen 0 1280x1024x24 >/dev/null 2>&1 & export DISPLAY=:1; sleep 1
 simulator >/tmp/sim.log 2>&1 & sleep 10

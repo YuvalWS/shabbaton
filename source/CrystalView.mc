@@ -95,7 +95,7 @@ class CrystalView extends Ui.WatchFace {
 
 	private var mTime;
 	var mDataFields;
-	private var mKodeshActive = false; // Crystal Kodesh: Shabbat/Yom Tov face is showing.
+	private var mKodeshActive = false; // Auto-Shabbat: Shabbat/Yom Tov face is showing.
 
 	// Cache references to drawables immediately after layout, to avoid expensive findDrawableById() calls in onUpdate();
 	private var mDrawables as Dictionary<Symbol, Drawable> = {};
@@ -326,18 +326,22 @@ class CrystalView extends Ui.WatchFace {
 			dc.clearClip();
 		}
 
-		// Crystal Kodesh: on Shabbat / Yom Tov draw the kodesh face instead of Crystal.
+		// Auto-Shabbat: on Shabbat / Yom Tov draw the kodesh face instead of Crystal.
 		var now = Kodesh.nowSec();
 		var kodeshMode = Kodesh.mode(now);
 		mKodeshActive = (kodeshMode == Kodesh.MODE_IN);
 		if (mKodeshActive) {
 			KodeshView.draw(dc, now);
+			if ($ has :kodeshDebugMem) { $.kodeshDebugMem(); }
 			return;
 		}
 
+		if (kodeshMode == Kodesh.MODE_NONE) {
+			KodeshView.freeFonts(); // Give the Hebrew/icon font's memory back during the week.
+		}
 		updateGoalMeters();
 
-		// Crystal Kodesh: on erev Shabbat / Yom Tov the candle-lighting line replaces the move bar.
+		// Auto-Shabbat: on erev Shabbat / Yom Tov the candle-lighting line replaces the move bar.
 		var candleLine = (kodeshMode == Kodesh.MODE_EREV) && Kodesh.boolProp("KodeshShowCandles", true);
 		var moveBar = mDrawables[:MoveBar];
 		if (moveBar != null) {
@@ -350,6 +354,7 @@ class CrystalView extends Ui.WatchFace {
 		if (candleLine) {
 			KodeshView.drawCandleLine(dc, dc.getWidth() * 43 / 100, dc.getHeight() * 64 / 100);
 		}
+		if ($ has :kodeshDebugMem) { $.kodeshDebugMem(); }
 	}
 
 	// Update each goal meter separately, then also pass types and values to data area to draw goal icons.
@@ -437,7 +442,8 @@ class CrystalView extends Ui.WatchFace {
 	function onPartialUpdate(dc) {
 		//Sys.println("onPartialUpdate()");
 		if (mKodeshActive) {
-			return; // Kodesh face updates once a minute only.
+			KodeshView.drawSeconds(dc); // Only if the seconds setting is on.
+			return;
 		}
 	
 		mDataFields.update(dc, /* isPartialUpdate */ true);

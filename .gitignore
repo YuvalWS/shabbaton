@@ -3,7 +3,7 @@ build/
 
 bin/
 
-# Crystal Kodesh: never commit signing keys, build output or local tooling state
+# Auto-Shabbat: never commit signing keys, build output or local tooling state
 *.der
 *.pem
 developer_key*
@@ -14,3 +14,4 @@ developer_key*
 .vscode/
 screenshots/
 tools/debug-source/
+tools/personal/

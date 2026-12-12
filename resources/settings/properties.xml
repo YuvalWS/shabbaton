@@ -1,8 +1,13 @@
 <properties>
 
-	<!-- Crystal Kodesh -->
+	<!-- Auto-Shabbat -->
 	<property id="KodeshEnabled" type="boolean">true</property>
 	<property id="KodeshLanguage" type="number">0</property>
+	<property id="KodeshLabels" type="number">0</property>
+	<property id="KodeshShowSeconds" type="boolean">false</property>
+	<property id="KodeshShowHebrewDate" type="boolean">true</property>
+	<property id="KodeshDafChange" type="number">0</property>
+	<property id="KodeshAlways" type="boolean">false</property>
 	<property id="KodeshLocationMode" type="number">0</property>
 	<property id="KodeshCity" type="number">0</property>
 	<property id="KodeshLat" type="float">31.778</property>

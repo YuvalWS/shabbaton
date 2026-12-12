@@ -12,10 +12,11 @@ if [ ! -f "$KEY" ]; then
 fi
 mkdir -p /work/bin
 case "$1" in
-  build) monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/CrystalKodesh.prg -y "$KEY" -w -r ;;
-  test)  monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/CrystalKodeshTest.prg -y "$KEY" -t
+  build) monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/AutoShabbat.prg -y "$KEY" -w -r ;;
+  personal) monkeyc -f "/work/monkey.jungle;/work/tools/personal.jungle" -d "$DEV" -o /work/bin/AutoShabbat.prg -y "$KEY" -w -r ;;
+  test)  monkeyc -f /work/monkey.jungle -d "$DEV" -o /work/bin/AutoShabbatTest.prg -y "$KEY" -t
          Xvfb :1 -screen 0 1024x768x24 >/dev/null 2>&1 & export DISPLAY=:1; sleep 1
          simulator >/dev/null 2>&1 & sleep 6
-         monkeydo /work/bin/CrystalKodeshTest.prg "$DEV" -t ;;
-  *) echo "usage: build|test [device]"; exit 2 ;;
+         monkeydo /work/bin/AutoShabbatTest.prg "$DEV" -t ;;
+  *) echo "usage: build|personal|test [device]"; exit 2 ;;
 esac

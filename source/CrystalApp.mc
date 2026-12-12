@@ -89,9 +89,31 @@ class CrystalApp extends App.AppBase {
 
 	// Return the initial view of your application here
 	function getInitialView() {
+		applySeedSettings();
 		mView = new CrystalView();
 		onSettingsChanged(); // After creating view.
 		return [mView];
+	}
+
+	// Auto-Shabbat: a sideloaded face can't be configured from the phone, so a personal build
+	// (tools/personal.jungle) can carry preset settings. They are written once per seed version,
+	// stored in the watch's settings file, and kept when the face is updated.
+	function applySeedSettings() as Void {
+		if (!($ has :kodeshSeedSettings)) {
+			return;
+		}
+		var seed = $.kodeshSeedSettings() as Dictionary;
+		var version = seed["SeedVersion"];
+		if (version == null || version.equals(getStorageValue("KodeshSeedVersion"))) {
+			return;
+		}
+		var keys = seed.keys();
+		for (var i = 0; i < keys.size(); i++) {
+			if (!keys[i].equals("SeedVersion")) {
+				setPropertyValue(keys[i], seed[keys[i]]);
+			}
+		}
+		setStorageValue("KodeshSeedVersion", version);
 	}
 
 	function getView() {

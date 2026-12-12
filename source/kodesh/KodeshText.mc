@@ -1,10 +1,9 @@
-// Crystal Kodesh - Hebrew / English text for the Shabbat face.
-// Hebrew strings are stored in logical (reading) order; KodeshText.visual() reverses
-// them for left-to-right drawing.
-// Copyright (C) 2026 Crystal Kodesh contributors. GPL-3.0-or-later.
+// Auto-Shabbat - Hebrew / English text for the Shabbat face.
+// Hebrew strings are stored in logical (reading) order: the watch's text engine lays out
+// right-to-left text itself.
+// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
-using Toybox.StringUtil;
 
 module KodeshText {
 
@@ -19,12 +18,13 @@ module KodeshText {
 		"Nisan", "Iyyar", "Sivan", "Tamuz", "Av", "Elul",
 		"Tishrei", "Cheshvan", "Kislev", "Tevet", "Shevat", "Adar", "Adar II"];
 
+	// Short Hebrew names: first two letters with a geresh, or the usual acronym for two-word names.
 	const MASECHTOT_HE = [
-		"ברכות", "שבת", "עירובין", "פסחים", "שקלים", "יומא", "סוכה", "ביצה", "ראש השנה",
-		"תענית", "מגילה", "מועד קטן", "חגיגה", "יבמות", "כתובות", "נדרים", "נזיר", "סוטה",
-		"גיטין", "קידושין", "בבא קמא", "בבא מציעא", "בבא בתרא", "סנהדרין", "מכות", "שבועות",
-		"עבודה זרה", "הוריות", "זבחים", "מנחות", "חולין", "בכורות", "ערכין", "תמורה",
-		"כריתות", "מעילה", "קינים", "תמיד", "מידות", "נדה"];
+		"בר׳", "שב׳", "עי׳", "פס׳", "שק׳", "יו׳", "סו׳", "בי׳", "ר״ה",
+		"תע׳", "מג׳", "מו״ק", "חג׳", "יב׳", "כת׳", "נד׳", "נז׳", "סו׳",
+		"גי׳", "קי׳", "ב״ק", "ב״מ", "ב״ב", "סנ׳", "מכ׳", "שב׳",
+		"ע״ז", "הו׳", "זב׳", "מנ׳", "חו׳", "בכ׳", "ער׳", "תמ׳",
+		"כר׳", "מע׳", "קי׳", "תמ׳", "מי׳", "נד׳"];
 	const MASECHTOT_EN = [
 		"Berachot", "Shabbat", "Eruvin", "Pesachim", "Shekalim", "Yoma", "Sukkah", "Beitzah", "Rosh Hashana",
 		"Taanit", "Megillah", "Moed Katan", "Chagigah", "Yevamot", "Ketubot", "Nedarim", "Nazir", "Sotah",
@@ -32,13 +32,17 @@ module KodeshText {
 		"Avodah Zarah", "Horayot", "Zevachim", "Menachot", "Chullin", "Bechorot", "Arachin", "Temurah",
 		"Keritot", "Meilah", "Kinnim", "Tamid", "Middot", "Niddah"];
 
-	// Index = HebCal.kodeshCode (1-7 Yom Tov, 8 Shabbat).
+	// Index = HebCal.kodeshCode (1-7 Yom Tov, 8 Shabbat). Shown in text mode only.
 	const GREETING_HE = ["", "שנה טובה", "גמר חתימה טובה", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "שבת שלום"];
 	const GREETING_EN = ["", "Shana Tova", "Gmar Chatima Tova", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Shabbat Shalom"];
 
-	// Labels: [shema, shema MGA, exit, daf, candles, exit-of-chag]
-	const LABELS_HE = ["ק״ש", "ק״ש מג״א", "צאת שבת", "דף", "נרות", "צאת החג"];
-	const LABELS_EN = ["Shema", "MGA", "Havdalah", "Daf", "Candles", "Havdalah"];
+	// Labels, indexed by Kodesh.NEXT_*: [shema, havdalah, candles].
+	const LABELS_HE = ["ק״ש", "הבדלה", "נרות"];
+	const LABELS_EN = ["Shema", "Havdalah", "Candles"];
+	// Icon glyphs in the bundled font (see tools/fonts/make_hebrew_font.py), same order.
+	const ICONS = ["", "", ""];
+	const ICON_CANDLES = "";
+	const ICON_BOOK = "";
 
 	const LETTERS_ONES = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
 	const LETTERS_TENS = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"];
@@ -66,18 +70,6 @@ module KodeshText {
 			return s + GERESH;
 		}
 		return s.substring(0, len - 1) + GERSHAYIM + s.substring(len - 1, len);
-	}
-
-	// Reverse a string so Hebrew reads right-to-left when drawn left-to-right.
-	function visual(s as String) as String {
-		var chars = s.toCharArray();
-		var n = chars.size();
-		for (var i = 0; i < n / 2; i++) {
-			var c = chars[i];
-			chars[i] = chars[n - 1 - i];
-			chars[n - 1 - i] = c;
-		}
-		return StringUtil.charArrayToString(chars);
 	}
 
 	// e.g. "י״ח כסלו תשפ״ז" or "18 Kislev 5787". h = [year, month, day].

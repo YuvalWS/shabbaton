@@ -1,4 +1,4 @@
-// Crystal Kodesh - unit tests (run with: .\tools\ciq.ps1 test).
+// Auto-Shabbat - unit tests (run with: .\tools\ciq.ps1 test).
 // Expected values come from Hebcal (hebcal.com), Jerusalem 31.778N 35.2354E.
 
 import Toybox.Lang;
@@ -82,7 +82,91 @@ function kodeshGematria(logger as Test.Logger) as Boolean {
 	ok = KodeshText.gematria(787).equals("תשפ״ז") && ok;
 	ok = KodeshText.gematria(1).equals("א׳") && ok;
 	ok = KodeshText.gematria(22).equals("כ״ב") && ok;
-	ok = KodeshText.visual("אבג").equals("גבא") && ok;
+	ok = KodeshText.daf([32, 22], true).equals("ער׳ כ״ב") && ok;
+	ok = KodeshText.daf([20, 5], true).equals("ב״ק ה׳") && ok;
 	logger.debug(KodeshText.gematria(787));
 	return ok;
+}
+
+// --- Switching scenarios: which face shows, and which single time, at a given moment. ---
+// Needs the device clock in Israel time (tools/ciq.ps1 passes TZ=Asia/Jerusalem) and the
+// default settings (Jerusalem, Israel, 8.5 degrees). The last known GPS position is ignored.
+
+(:debug)
+function kodeshExpectScene(logger as Test.Logger, name as String, now as Number, mode as Number, next as Number?) as Boolean {
+	gLocationLat = null;
+	gLocationLng = null;
+	Kodesh.invalidate();
+	var m = Kodesh.mode(now);
+	var n = (m == Kodesh.MODE_IN) ? Kodesh.upcoming(now)[0] : null;
+	logger.debug(name + ": mode " + m + " next " + n);
+	return m == mode && n == next;
+}
+
+(:test)
+function kodeshScenesShabbat(logger as Test.Logger) as Boolean {
+	var ok = true;
+	ok = kodeshExpectScene(logger, "Wed noon", 1796810400, Kodesh.MODE_NONE, null) && ok;
+	ok = kodeshExpectScene(logger, "Fri noon", 1796983200, Kodesh.MODE_EREV, null) && ok;
+	ok = kodeshExpectScene(logger, "Fri 17:00", 1797001200, Kodesh.MODE_IN, Kodesh.NEXT_SHEMA) && ok;
+	ok = kodeshExpectScene(logger, "Sat 08:00", 1797055200, Kodesh.MODE_IN, Kodesh.NEXT_SHEMA) && ok;
+	ok = kodeshExpectScene(logger, "Sat noon", 1797069600, Kodesh.MODE_IN, Kodesh.NEXT_HAVDALAH) && ok;
+	ok = kodeshExpectScene(logger, "Sat 18:00", 1797091200, Kodesh.MODE_NONE, null) && ok;
+	// Edges: one minute either side of candle lighting (15:56) and havdalah (17:16 rounded up).
+	Kodesh.invalidate();
+	Kodesh.mode(1796983200);
+	var candles = Kodesh.candleToday();
+	ok = (candles != null) && ok;
+	if (candles != null) {
+		ok = kodeshExpectScene(logger, "candles -1m", candles - 60, Kodesh.MODE_EREV, null) && ok;
+		ok = kodeshExpectScene(logger, "candles +1m", candles + 1, Kodesh.MODE_IN, Kodesh.NEXT_SHEMA) && ok;
+	}
+	var exit = Zmanim.exitTime(739962, 31.778, 35.2354, Zmanim.EXIT_8_5_DEG, 0);
+	ok = kodeshExpectScene(logger, "havdalah -1m", exit - 60, Kodesh.MODE_IN, Kodesh.NEXT_HAVDALAH) && ok;
+	ok = kodeshExpectScene(logger, "havdalah +1m", exit + 60, Kodesh.MODE_NONE, null) && ok;
+	return ok;
+}
+
+(:test)
+function kodeshScenesRoshHashana(logger as Test.Logger) as Boolean {
+	// Rosh Hashana 5787: Sat 12 + Sun 13 Sep 2026, one two-day block.
+	var ok = true;
+	ok = kodeshExpectScene(logger, "erev RH", 1789117200, Kodesh.MODE_EREV, null) && ok;
+	ok = kodeshExpectScene(logger, "RH1 noon", 1789203600, Kodesh.MODE_IN, Kodesh.NEXT_CANDLES) && ok;
+	ok = kodeshExpectScene(logger, "RH1 21:00", 1789236000, Kodesh.MODE_IN, Kodesh.NEXT_SHEMA) && ok;
+	ok = kodeshExpectScene(logger, "RH2 14:00", 1789297200, Kodesh.MODE_IN, Kodesh.NEXT_HAVDALAH) && ok;
+	ok = kodeshExpectScene(logger, "after RH", 1789376400, Kodesh.MODE_NONE, null) && ok;
+	return ok;
+}
+
+(:test)
+function kodeshScenesYomTovIntoShabbat(logger as Test.Logger) as Boolean {
+	// Rosh Hashana 5789: Thu 21 + Fri 22 Sep 2028, then Shabbat: one three-day block.
+	var lat = 31.778;
+	var lon = 35.2354;
+	var ok = true;
+	// Thursday afternoon: next is candle lighting for night 2, at nightfall (Yom Tov into Yom Tov).
+	ok = kodeshExpectScene(logger, "RH1 noon", 1853139600, Kodesh.MODE_IN, Kodesh.NEXT_CANDLES) && ok;
+	var t = Kodesh.upcoming(1853139600)[1];
+	ok = kodeshExpectNear(logger, "night-2 candles = tzeit", t, Zmanim.exitTime(740611, lat, lon, Zmanim.EXIT_8_5_DEG, 0), 1) && ok;
+	// Friday afternoon: next is Shabbat candle lighting, before sunset (Yom Tov into Shabbat).
+	ok = kodeshExpectScene(logger, "RH2 noon", 1853226000, Kodesh.MODE_IN, Kodesh.NEXT_CANDLES) && ok;
+	t = Kodesh.upcoming(1853226000)[1];
+	ok = kodeshExpectNear(logger, "Shabbat candles = sunset - 40", t, Zmanim.sunset(740612, lat, lon) - 40 * 60, 1) && ok;
+	ok = kodeshExpectScene(logger, "Shabbat noon", 1853312400, Kodesh.MODE_IN, Kodesh.NEXT_HAVDALAH) && ok;
+	return ok;
+}
+
+(:test)
+function kodeshDafChangesAtMidnight(logger as Test.Logger) as Boolean {
+	// Friday 11 Dec 2026, 17:00: Shabbat has started, but the daf (default) is still Friday's.
+	gLocationLat = null;
+	gLocationLng = null;
+	Kodesh.invalidate();
+	var now = 1797001200;
+	Kodesh.mode(now);
+	var shown = Kodesh.display(now)[2];
+	var friday = KodeshText.daf(DafYomi.forFixed(739961), Kodesh.isHebrew());
+	logger.debug("daf shown " + shown + ", Friday's " + friday);
+	return shown.equals(friday);
 }

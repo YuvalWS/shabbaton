@@ -1,6 +1,6 @@
 <settings>
 
-	<!-- Crystal Kodesh: Shabbat / Yom Tov -->
+	<!-- Auto-Shabbat: Shabbat / Yom Tov -->
 	<setting propertyKey="@Properties.KodeshEnabled" title="@Strings.KodeshEnabledTitle">
 		<settingConfig type="boolean"/>
 	</setting>
@@ -9,6 +9,27 @@
 			<listEntry value="0">@Strings.KodeshHebrew</listEntry>
 			<listEntry value="1">@Strings.KodeshEnglish</listEntry>
 		</settingConfig>
+	</setting>
+	<setting propertyKey="@Properties.KodeshLabels" title="@Strings.KodeshLabelsTitle">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.KodeshLabelsIcons</listEntry>
+			<listEntry value="1">@Strings.KodeshLabelsText</listEntry>
+		</settingConfig>
+	</setting>
+	<setting propertyKey="@Properties.KodeshShowSeconds" title="@Strings.KodeshShowSecondsTitle">
+		<settingConfig type="boolean"/>
+	</setting>
+	<setting propertyKey="@Properties.KodeshShowHebrewDate" title="@Strings.KodeshShowHebrewDateTitle">
+		<settingConfig type="boolean"/>
+	</setting>
+	<setting propertyKey="@Properties.KodeshDafChange" title="@Strings.KodeshDafChangeTitle">
+		<settingConfig type="list">
+			<listEntry value="0">@Strings.KodeshDafMidnight</listEntry>
+			<listEntry value="1">@Strings.KodeshDafHebrew</listEntry>
+		</settingConfig>
+	</setting>
+	<setting propertyKey="@Properties.KodeshAlways" title="@Strings.KodeshAlwaysTitle">
+		<settingConfig type="boolean"/>
 	</setting>
 	<setting propertyKey="@Properties.KodeshLocationMode" title="@Strings.KodeshLocationModeTitle">
 		<settingConfig type="list">
@@ -44,7 +65,6 @@
 		<settingConfig type="list">
 			<listEntry value="0">@Strings.KodeshShemaGra</listEntry>
 			<listEntry value="1">@Strings.KodeshShemaMga</listEntry>
-			<listEntry value="2">@Strings.KodeshShemaBoth</listEntry>
 		</settingConfig>
 	</setting>
 	<setting propertyKey="@Properties.KodeshExitMethod" title="@Strings.KodeshExitTitle">

@@ -1,8 +1,17 @@
 <strings>
 
-	<!-- Crystal Kodesh settings -->
+	<!-- Auto-Shabbat settings -->
 	<string id="KodeshEnabledTitle">Shabbat/Yom Tov face (automatic)</string>
 	<string id="KodeshLanguageTitle">Shabbat face language</string>
+	<string id="KodeshLabelsTitle">Shabbat face labels</string>
+	<string id="KodeshLabelsIcons">Icons</string>
+	<string id="KodeshLabelsText">Text</string>
+	<string id="KodeshShowSecondsTitle">Shabbat face: show seconds</string>
+	<string id="KodeshShowHebrewDateTitle">Shabbat face: show Hebrew date</string>
+	<string id="KodeshDafChangeTitle">Daf yomi changes</string>
+	<string id="KodeshDafMidnight">At midnight</string>
+	<string id="KodeshDafHebrew">With the Hebrew date (at nightfall)</string>
+	<string id="KodeshAlwaysTitle">Always show the Shabbat face (for testing)</string>
 	<string id="KodeshHebrew">Hebrew</string>
 	<string id="KodeshEnglish">English</string>
 	<string id="KodeshLocationModeTitle">Location for zmanim</string>
@@ -26,7 +35,6 @@
 	<string id="KodeshShemaTitle">Sof zman kriat shema</string>
 	<string id="KodeshShemaGra">GRA</string>
 	<string id="KodeshShemaMga">Magen Avraham (72 min)</string>
-	<string id="KodeshShemaBoth">Both</string>
 	<string id="KodeshExitTitle">Shabbat/Chag ends at</string>
 	<string id="KodeshExit85">Tzeit 8.5 degrees</string>
 	<string id="KodeshExit7083">Tzeit 7.083 degrees</string>
@@ -36,7 +44,7 @@
 	<string id="KodeshDiasporaTitle">Diaspora (2-day Yom Tov)</string>
 	<string id="KodeshShowCandlesTitle">Show candle lighting on erev Shabbat/Yom Tov</string>
 
-	<string id="AppName">Crystal Kodesh</string>
+	<string id="AppName">Auto-Shabbat</string>
 	<string id="AppVersionTitle">App Version</string>
 
 	<string id="ThemeTitle">Theme</string>

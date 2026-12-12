@@ -1,6 +1,6 @@
-// Crystal Kodesh - Daf Yomi (Bavli), computed locally.
+// Auto-Shabbat - Daf Yomi (Bavli), computed locally.
 // Same scheme as Hebcal: each masechet covers dafim 2..N, a cycle is 2711 days.
-// Copyright (C) 2026 Crystal Kodesh contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 

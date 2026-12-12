@@ -2,4 +2,4 @@
 # Usage: .\tools\ciq.ps1 build   |   .\tools\ciq.ps1 test
 param([string]$Cmd = "build", [string]$Device = "fenix6xpro")
 $root = Split-Path -Parent $PSScriptRoot
-docker run --rm -v ciq-sdk:/root/.Garmin -v "${root}:/work" -w /work ciq-dev sh tools/docker/ciq.sh $Cmd $Device
+docker run --rm -e TZ=Asia/Jerusalem -v ciq-sdk:/root/.Garmin -v "${root}:/work" -w /work ciq-dev sh tools/docker/ciq.sh $Cmd $Device

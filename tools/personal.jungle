@@ -1,0 +1,4 @@
+# Personal build with preset settings (sideloaded faces can't be configured from the phone).
+# Copy tools/personal-example/Seed.mc to tools/personal/Seed.mc, edit it, then:
+#   .\tools\ciq.ps1 personal
+base.sourcePath = $(base.sourcePath);personal

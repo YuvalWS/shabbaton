@@ -1,45 +1,65 @@
-// Crystal Kodesh - drawing for the Shabbat / Yom Tov face and the erev candle-lighting line.
-// Copyright (C) 2026 Crystal Kodesh contributors. GPL-3.0-or-later.
+// Auto-Shabbat - drawing for the Shabbat / Yom Tov face and the erev candle-lighting line.
+// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 using Toybox.Graphics as Gfx;
 using Toybox.Time;
 using Toybox.Time.Gregorian;
 using Toybox.Application as App;
+using Toybox.System as Sys;
 
 module KodeshView {
 
-	var mHebrewFont = null;
+	var mKodeshFont = null;
 
-	function textFont() {
-		// Hebrew text uses a bundled font (system fonts may lack Hebrew glyphs); English uses system fonts.
-		if (Kodesh.isHebrew()) {
-			if (mHebrewFont == null) {
-				mHebrewFont = App.loadResource(Rez.Fonts.KodeshHebrewFont);
-			}
-			return mHebrewFont;
+	// Seconds area, remembered for onPartialUpdate: [x, y, w, h], or null when seconds are off.
+	var mSecRect = null;
+
+	// The bundled font: Hebrew letters, digits and the icon glyphs.
+	function kodeshFont() {
+		if (mKodeshFont == null) {
+			mKodeshFont = App.loadResource(Rez.Fonts.KodeshHebrewFont);
 		}
-		return Gfx.FONT_TINY;
+		return mKodeshFont;
+	}
+
+	// Font for words: the bundled one for Hebrew (system fonts may lack Hebrew), system font for English.
+	function textFont() {
+		return Kodesh.isHebrew() ? kodeshFont() : Gfx.FONT_TINY;
+	}
+
+	// Font for a label from Kodesh.label(): icons live in the bundled font.
+	function labelFont() {
+		return Kodesh.showIcons() ? kodeshFont() : textFont();
 	}
 
 	function freeFonts() as Void {
-		mHebrewFont = null;
+		mKodeshFont = null;
 	}
 
-	function vis(s as String?) as String {
-		if (s == null) {
-			return "";
-		}
-		return Kodesh.isHebrew() ? KodeshText.visual(s) : s;
-	}
-
-	// Two-column row around the centre: label on the reading-start side, value on the other.
-	function row(dc, cx as Number, y as Number, label as String, value as String, font, labelColour, valueColour) as Void {
+	// Two-column row around cx: label on the reading-start side, value on the other.
+	function row(dc, cx as Number, y as Number, label as String, value as String, labelFont, valueFont, labelColour, valueColour) as Void {
 		var he = Kodesh.isHebrew();
+		var gap = 5;
+		var lh = dc.getFontHeight(labelFont);
+		var vh = dc.getFontHeight(valueFont);
+		var yl = y + ((vh > lh) ? (vh - lh) / 2 : 0);
+		var yv = y + ((lh > vh) ? (lh - vh) / 2 : 0);
 		dc.setColor(labelColour, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(he ? cx + 6 : cx - 6, y, font, vis(label), he ? Gfx.TEXT_JUSTIFY_LEFT : Gfx.TEXT_JUSTIFY_RIGHT);
+		dc.drawText(he ? cx + gap : cx - gap, yl, labelFont, label, he ? Gfx.TEXT_JUSTIFY_LEFT : Gfx.TEXT_JUSTIFY_RIGHT);
 		dc.setColor(valueColour, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(he ? cx - 6 : cx + 6, y, Gfx.FONT_TINY, value, he ? Gfx.TEXT_JUSTIFY_RIGHT : Gfx.TEXT_JUSTIFY_LEFT);
+		dc.drawText(he ? cx - gap : cx + gap, yv, valueFont, value, he ? Gfx.TEXT_JUSTIFY_RIGHT : Gfx.TEXT_JUSTIFY_LEFT);
+	}
+
+	// Centre a label + value pair as one group.
+	function centredRow(dc, cx as Number, y as Number, label as String, value as String, labelFont, valueFont, labelColour, valueColour) as Void {
+		var gap = 10;
+		var lw = dc.getTextWidthInPixels(label, labelFont);
+		var vw = dc.getTextWidthInPixels(value, valueFont);
+		var total = lw + gap + vw;
+		// The split point sits between label and value, so the whole group is centred.
+		var split = Kodesh.isHebrew() ? cx - total / 2 + vw + gap / 2 : cx - total / 2 + lw + gap / 2;
+		row(dc, split, y, label, value, labelFont, valueFont, labelColour, valueColour);
 	}
 
 	function draw(dc, now as Number) as Void {
@@ -47,7 +67,7 @@ module KodeshView {
 		var h = dc.getHeight();
 		var cx = w / 2;
 		var s = Kodesh.display(now);
-		var font = textFont();
+		var icons = Kodesh.showIcons();
 		var white = Gfx.COLOR_WHITE;
 		var grey = Gfx.COLOR_LT_GRAY;
 		var accent = (gThemeColour != null) ? gThemeColour : white;
@@ -55,33 +75,74 @@ module KodeshView {
 		dc.setColor(white, Gfx.COLOR_BLACK);
 		dc.clear();
 
-		// Greeting and Hebrew date.
+		// Top: candles icon, or the greeting in text mode.
 		dc.setColor(accent, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(cx, h * 8 / 100, font, vis(s[0]), Gfx.TEXT_JUSTIFY_CENTER);
-		dc.setColor(white, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(cx, h * 17 / 100, font, vis(s[1]), Gfx.TEXT_JUSTIFY_CENTER);
+		if (icons) {
+			dc.drawText(cx, h * 7 / 100, kodeshFont(), KodeshText.ICON_CANDLES, Gfx.TEXT_JUSTIFY_CENTER);
+		} else {
+			dc.drawText(cx, h * 8 / 100, textFont(), s[0], Gfx.TEXT_JUSTIFY_CENTER);
+		}
 
-		// Time.
+		// Hebrew date (optional).
+		if (Kodesh.boolProp("KodeshShowHebrewDate", true)) {
+			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
+			dc.drawText(cx, h * 20 / 100, textFont(), s[1], Gfx.TEXT_JUSTIFY_CENTER);
+		}
+
+		// Time, as big as the system allows; seconds optional, smaller, to its right.
 		var info = Gregorian.info(new Time.Moment(now), Time.FORMAT_SHORT);
 		var ft = App.getApp().getFormattedTime(info.hour, info.min);
-		dc.drawText(cx, h * 39 / 100, Gfx.FONT_NUMBER_HOT, ft[:hour] + ":" + ft[:min],
-			Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
-
-		// Zmanim rows.
-		var y = (s[8] != null) ? h * 52 / 100 : h * 55 / 100;
-		var step = h * 9 / 100;
-		if (s[8] != null) {
-			row(dc, cx, y, s[8], s[9], font, grey, white);
-			y += step;
+		var time = ft[:hour] + ":" + ft[:min];
+		var timeFont = Gfx.FONT_NUMBER_THAI_HOT;
+		var timeY = h * 50 / 100;
+		var showSec = Kodesh.boolProp("KodeshShowSeconds", false);
+		var tw = dc.getTextWidthInPixels(time, timeFont);
+		var timeX = cx;
+		mSecRect = null;
+		if (showSec) {
+			var sw = dc.getTextWidthInPixels("88", Gfx.FONT_SMALL);
+			timeX = cx - (sw + 4) / 2;
+			var sh = dc.getFontHeight(Gfx.FONT_SMALL);
+			// Seconds bottom-aligned with the digits.
+			mSecRect = [timeX + tw / 2 + 4, timeY + dc.getFontHeight(timeFont) * 30 / 100 - sh, sw + 2, sh];
 		}
-		row(dc, cx, y, s[2], s[3], font, grey, white);
-		y += step;
-		row(dc, cx, y, s[4], s[5], font, grey, white);
-		y += step;
+		dc.setColor(white, Gfx.COLOR_TRANSPARENT);
+		dc.drawText(timeX, timeY, timeFont, time, Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+		if (mSecRect != null) {
+			drawSecondsText(dc, info.sec);
+		}
 
-		// Daf yomi, one centred line.
-		dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(cx, y, font, vis(s[6] + " " + s[7]), Gfx.TEXT_JUSTIFY_CENTER);
+		// The one upcoming time.
+		var next = Kodesh.upcoming(now);
+		centredRow(dc, cx, h * 69 / 100, Kodesh.label(next[0]), Kodesh.formatTime(next[1], next[2]),
+			labelFont(), Gfx.FONT_MEDIUM, accent, white);
+
+		// Daf yomi: book icon + short name, or just the name in text mode.
+		if (icons) {
+			centredRow(dc, cx, h * 80 / 100, KodeshText.ICON_BOOK, s[2], kodeshFont(), textFont(), grey, grey);
+		} else {
+			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
+			dc.drawText(cx, h * 81 / 100, textFont(), s[2], Gfx.TEXT_JUSTIFY_CENTER);
+		}
+	}
+
+	function drawSecondsText(dc, sec as Number) as Void {
+		var r = mSecRect;
+		dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_TRANSPARENT);
+		dc.drawText(r[0], r[1], Gfx.FONT_SMALL, sec.format("%02d"), Gfx.TEXT_JUSTIFY_LEFT);
+	}
+
+	// Called from onPartialUpdate (low power, once a second): redraw only the seconds.
+	function drawSeconds(dc) as Void {
+		var r = mSecRect;
+		if (r == null) {
+			return;
+		}
+		dc.setClip(r[0], r[1], r[2], r[3]);
+		dc.setColor(Gfx.COLOR_BLACK, Gfx.COLOR_BLACK);
+		dc.fillRectangle(r[0], r[1], r[2], r[3]);
+		drawSecondsText(dc, Sys.getClockTime().sec);
+		dc.clearClip();
 	}
 
 	// Erev Shabbat / Yom Tov: candle-lighting line on the regular Crystal face, in place of the move bar.
@@ -90,7 +151,7 @@ module KodeshView {
 		if (t == null) {
 			return;
 		}
-		row(dc, cx, y, Kodesh.candleLabel(), Kodesh.formatTime(t, false), textFont(),
+		row(dc, cx, y, Kodesh.candleLabel(), Kodesh.formatTime(t, false), labelFont(), Gfx.FONT_TINY,
 			(gThemeColour != null) ? gThemeColour : Gfx.COLOR_WHITE, (gMonoLightColour != null) ? gMonoLightColour : Gfx.COLOR_WHITE);
 	}
 }

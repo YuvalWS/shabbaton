@@ -1,6 +1,6 @@
-// Crystal Kodesh - decides whether it is now Shabbat / Yom Tov, and prepares what to show.
+// Auto-Shabbat - decides whether it is now Shabbat / Yom Tov, and prepares what to show.
 // Everything is computed on the watch and cached per day.
-// Copyright (C) 2026 Crystal Kodesh contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 using Toybox.Time;
@@ -38,13 +38,14 @@ module Kodesh {
 	var mKodeshTomorrow = 0;
 	var mTzeitToday = null;
 	var mCandleToday = null;
+	var mCandleMinutes = 20;
 	var mExit = null;    // End of the current/next kodesh block.
-	var mExitIsShabbat = true;
 	var mLat = 0.0;
 	var mLon = 0.0;
 
 	// Display strings cache, per display day.
 	var mDisplayDay = null;
+	var mDisplayDafDay = null;
 	var mDisplay = null;
 
 	function invalidate() as Void {
@@ -143,6 +144,11 @@ module Kodesh {
 			intProp("KodeshExitMethod", Zmanim.EXIT_8_5_DEG), intProp("KodeshExitMinutes", 40));
 	}
 
+	function candlesBeforeSunset(day as Number) as Number? {
+		var set = Zmanim.sunset(day, mLat, mLon);
+		return (set == null) ? null : set - 60 * mCandleMinutes;
+	}
+
 	function update(now as Number) as Void {
 		var day = localFixed(now);
 		var loc = location();
@@ -159,14 +165,11 @@ module Kodesh {
 		mKodeshToday = HebCal.kodeshCode(day, dia);
 		mKodeshTomorrow = HebCal.kodeshCode(day + 1, dia);
 		mTzeitToday = (mKodeshToday != 0) ? exitFor(day) : null;
-		mCandleToday = null;
-		if (mKodeshToday == 0 && mKodeshTomorrow != 0) {
-			var set = Zmanim.sunset(day, mLat, mLon);
-			if (set != null) {
-				var mins = intProp("KodeshCandleMinutes", -1);
-				mCandleToday = set - 60 * ((mins < 0) ? loc[2] : mins);
-			}
+		mCandleMinutes = intProp("KodeshCandleMinutes", -1);
+		if (mCandleMinutes < 0) {
+			mCandleMinutes = loc[2];
 		}
+		mCandleToday = (mKodeshToday == 0 && mKodeshTomorrow != 0) ? candlesBeforeSunset(day) : null;
 		mExit = null;
 		if (mKodeshToday != 0 || mKodeshTomorrow != 0) {
 			var e = (mKodeshToday != 0) ? day : day + 1;
@@ -174,7 +177,6 @@ module Kodesh {
 				e++;
 			}
 			mExit = exitFor(e);
-			mExitIsShabbat = HebCal.kodeshCode(e, dia) == 8;
 		}
 	}
 
@@ -183,6 +185,9 @@ module Kodesh {
 			return MODE_NONE;
 		}
 		update(now);
+		if (boolProp("KodeshAlways", false)) {
+			return MODE_IN; // Testing: show the Shabbat face on any day.
+		}
 		if (mKodeshToday != 0) {
 			if (mKodeshTomorrow != 0 || mTzeitToday == null || now < mTzeitToday) {
 				return MODE_IN;
@@ -215,49 +220,74 @@ module Kodesh {
 		return ft[:hour] + ":" + ft[:min] + ft[:amPm];
 	}
 
-	// Strings for the kodesh face (logical order; caller reverses Hebrew):
-	// [greeting, hebrewDate, shemaLabel, shemaTime, exitLabel, exitTime, dafLabel, daf, shema2Label, shema2Time]
-	// shema2 entries are null unless both GRA and MGA are shown.
-	function display(now as Number) as Array {
+	// What the single time row shows next (also indexes KodeshText.LABELS_* and ICONS).
+	enum {
+		NEXT_SHEMA,    // Sof zman Shema of the coming morning.
+		NEXT_HAVDALAH, // End of the kodesh block.
+		NEXT_CANDLES   // Candle lighting for the next day of a block (2-day Yom Tov, Yom Tov next to Shabbat).
+	}
+
+	function showIcons() as Boolean {
+		return intProp("KodeshLabels", 0) == 0;
+	}
+
+	// The "Hebrew day" being shown: after candle lighting / nightfall it is already tomorrow.
+	function displayDay(now as Number) as Number {
 		update(now);
-		// The "Hebrew day" being shown: tonight already counts as tomorrow.
-		var dd = (mKodeshToday != 0 && mTzeitToday != null && now < mTzeitToday) ? mDay : mDay + 1;
 		if (mKodeshToday == 0 && mKodeshTomorrow == 0) {
-			dd = mDay;
+			return mDay;
 		}
-		if (dd == mDisplayDay && mDisplay != null) {
+		return (mKodeshToday != 0 && mTzeitToday != null && now < mTzeitToday) ? mDay : mDay + 1;
+	}
+
+	// Per-display-day strings and times:
+	// [greeting, hebrewDate, daf, shemaTime(sec)]  (logical order, as the text engine expects).
+	function display(now as Number) as Array {
+		var dd = displayDay(now);
+		// Daf yomi follows the civil date (changes at midnight) unless set to follow the Hebrew date.
+		var dafDay = (intProp("KodeshDafChange", 0) == 0) ? mDay : dd;
+		if (dd == mDisplayDay && dafDay == mDisplayDafDay && mDisplay != null) {
 			return mDisplay;
 		}
 		var he = isHebrew();
-		var labels = he ? KodeshText.LABELS_HE : KodeshText.LABELS_EN;
-		var code = HebCal.kodeshCode(dd, isDiaspora());
 		var h = HebCal.fromFixed(dd);
-		var opinion = intProp("KodeshShemaOpinion", 0); // 0 GRA, 1 MGA, 2 both
-		var shema = Zmanim.sofZmanShema(dd, mLat, mLon, opinion == 1);
-		var shemaLabel = labels[(opinion == 1) ? 1 : 0];
-		var shema2Label = null;
-		var shema2 = null;
-		if (opinion == 2) {
-			shema2Label = labels[1];
-			shema2 = formatTime(Zmanim.sofZmanShema(dd, mLat, mLon, true), false);
-		}
 		mDisplay = [
-			(he ? KodeshText.GREETING_HE : KodeshText.GREETING_EN)[code],
+			(he ? KodeshText.GREETING_HE : KodeshText.GREETING_EN)[HebCal.kodeshCode(dd, isDiaspora())],
 			KodeshText.hebrewDate(h, he, HebCal.isLeapYear(h[0])),
-			shemaLabel,
-			formatTime(shema, false),
-			labels[mExitIsShabbat ? 2 : 5],
-			formatTime(mExit, true),
-			labels[3],
-			KodeshText.daf(DafYomi.forFixed(dd), he),
-			shema2Label,
-			shema2
+			KodeshText.daf(DafYomi.forFixed(dafDay), he),
+			Zmanim.sofZmanShema(dd, mLat, mLon, intProp("KodeshShemaOpinion", 0) == 1)
 		];
 		mDisplayDay = dd;
+		mDisplayDafDay = dafDay;
 		return mDisplay;
 	}
 
+	// The one upcoming time: [NEXT_*, unix seconds or null, round up?].
+	function upcoming(now as Number) as Array {
+		var shema = display(now)[3];
+		if (shema != null && now < shema) {
+			return [NEXT_SHEMA, shema, false];
+		}
+		if (mKodeshToday != 0 && mKodeshTomorrow != 0) {
+			// Into Shabbat: light before sunset as usual. Into Yom Tov: light after nightfall.
+			if (HebCal.dayOfWeek(mDay + 1) == 6) {
+				return [NEXT_CANDLES, candlesBeforeSunset(mDay), false];
+			}
+			return [NEXT_CANDLES, mTzeitToday, true];
+		}
+		// On a weekday (only with "always Shabbat"), show tonight's nightfall.
+		return [NEXT_HAVDALAH, (mExit != null) ? mExit : exitFor(mDay), true];
+	}
+
+	// Label for a NEXT_* kind: an icon glyph or a word.
+	function label(kind as Number) as String {
+		if (showIcons()) {
+			return KodeshText.ICONS[kind];
+		}
+		return (isHebrew() ? KodeshText.LABELS_HE : KodeshText.LABELS_EN)[kind];
+	}
+
 	function candleLabel() as String {
-		return (isHebrew() ? KodeshText.LABELS_HE : KodeshText.LABELS_EN)[4];
+		return label(NEXT_CANDLES);
 	}
 }

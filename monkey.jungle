@@ -1,6 +1,6 @@
 project.manifest = manifest.xml
 
-# Crystal Kodesh targets the fenix 6X (Pro/Sapphire/Solar) only.
+# Auto-Shabbat targets the fenix 6X (Pro/Sapphire/Solar) only.
 # The upstream Crystal jungle (all devices) is in git history.
 base.sourcePath = source
 
