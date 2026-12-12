@@ -1,7 +1,7 @@
-// Auto-Shabbat - sun position and zmanim.
+// Shabbaton - sun position and zmanim.
 // Solar equations from the NOAA Solar Calculator (Meeus-based), computed locally.
 // All results are Unix seconds (UTC), or null if the sun never reaches the angle.
-// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Shabbaton contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 using Toybox.Math;

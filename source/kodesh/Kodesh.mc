@@ -1,6 +1,6 @@
-// Auto-Shabbat - decides whether it is now Shabbat / Yom Tov, and prepares what to show.
+// Shabbaton - decides whether it is now Shabbat / Yom Tov, and prepares what to show.
 // Everything is computed on the watch and cached per day.
-// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Shabbaton contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 using Toybox.Time;
@@ -10,8 +10,8 @@ using Toybox.Application as App;
 module Kodesh {
 
 	enum {
-		MODE_NONE, // Weekday: regular Crystal.
-		MODE_EREV, // Erev Shabbat / Yom Tov before candle lighting: Crystal + candle-lighting line.
+		MODE_NONE, // Weekday: the host face as usual.
+		MODE_EREV, // Erev Shabbat / Yom Tov before candle lighting: host face + candle-lighting line.
 		MODE_IN    // Shabbat / Yom Tov: kodesh face.
 	}
 
@@ -42,6 +42,8 @@ module Kodesh {
 	var mExit = null;    // End of the current/next kodesh block.
 	var mLat = 0.0;
 	var mLon = 0.0;
+	var mPosLat = null; // Last known position, given by the host face (see setPosition).
+	var mPosLon = null;
 
 	// Display strings cache, per display day.
 	var mDisplayDay = null;
@@ -52,6 +54,12 @@ module Kodesh {
 		mDayKey = null;
 		mDisplayDay = null;
 		mDisplay = null;
+	}
+
+	// The host face passes the watch's last known position (degrees), or nulls if it has none.
+	function setPosition(lat, lon) as Void {
+		mPosLat = lat;
+		mPosLon = lon;
 	}
 
 	function nowSec() as Number {
@@ -69,7 +77,11 @@ module Kodesh {
 				return o;
 			}
 		}
-		return getPropertyValue(key);
+		try {
+			return App.Properties.getValue(key);
+		} catch (e) {
+			return null;
+		}
 	}
 
 	function intProp(key as String, def as Number) as Number {
@@ -127,9 +139,9 @@ module Kodesh {
 			candle = CITIES[city][2];
 		}
 		// Mode 0: use the watch's last known position (no extra GPS use), city as fallback.
-		if (intProp("KodeshLocationMode", 0) == 0 && gLocationLat != null && gLocationLng != null) {
-			lat = gLocationLat;
-			lon = gLocationLng;
+		if (intProp("KodeshLocationMode", 0) == 0 && mPosLat != null && mPosLon != null) {
+			lat = mPosLat;
+			lon = mPosLon;
 		}
 		return [lat.toFloat(), lon.toFloat(), candle];
 	}

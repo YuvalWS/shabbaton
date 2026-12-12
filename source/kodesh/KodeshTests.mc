@@ -1,4 +1,4 @@
-// Auto-Shabbat - unit tests (run with: .\tools\ciq.ps1 test).
+// Shabbaton - unit tests (run with: .\tools\ciq.ps1 test).
 // Expected values come from Hebcal (hebcal.com), Jerusalem 31.778N 35.2354E.
 
 import Toybox.Lang;
@@ -94,8 +94,7 @@ function kodeshGematria(logger as Test.Logger) as Boolean {
 
 (:debug)
 function kodeshExpectScene(logger as Test.Logger, name as String, now as Number, mode as Number, next as Number?) as Boolean {
-	gLocationLat = null;
-	gLocationLng = null;
+	Kodesh.setPosition(null, null);
 	Kodesh.invalidate();
 	var m = Kodesh.mode(now);
 	var n = (m == Kodesh.MODE_IN) ? Kodesh.upcoming(now)[0] : null;
@@ -160,8 +159,7 @@ function kodeshScenesYomTovIntoShabbat(logger as Test.Logger) as Boolean {
 (:test)
 function kodeshDafChangesAtMidnight(logger as Test.Logger) as Boolean {
 	// Friday 11 Dec 2026, 17:00: Shabbat has started, but the daf (default) is still Friday's.
-	gLocationLat = null;
-	gLocationLng = null;
+	Kodesh.setPosition(null, null);
 	Kodesh.invalidate();
 	var now = 1797001200;
 	Kodesh.mode(now);

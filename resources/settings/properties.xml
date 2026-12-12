@@ -1,6 +1,6 @@
 <properties>
 
-	<!-- Auto-Shabbat -->
+	<!-- Shabbaton -->
 	<property id="KodeshEnabled" type="boolean">true</property>
 	<property id="KodeshLanguage" type="number">0</property>
 	<property id="KodeshLabels" type="number">0</property>

@@ -95,7 +95,7 @@ class CrystalApp extends App.AppBase {
 		return [mView];
 	}
 
-	// Auto-Shabbat: a sideloaded face can't be configured from the phone, so a personal build
+	// Shabbaton: a sideloaded face can't be configured from the phone, so a personal build
 	// (tools/personal.jungle) can carry preset settings. They are written once per seed version,
 	// stored in the watch's settings file, and kept when the face is updated.
 	function applySeedSettings() as Void {

@@ -1,7 +1,7 @@
-// Auto-Shabbat - Hebrew / English text for the Shabbat face.
+// Shabbaton - Hebrew / English text for the Shabbat face.
 // Hebrew strings are stored in logical (reading) order: the watch's text engine lays out
 // right-to-left text itself.
-// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Shabbaton contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 

@@ -63,7 +63,7 @@ class MoveBar extends Ui.Drawable {
 
 	(:unbuffered)
 	function draw(dc) {
-		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Auto-Shabbat: hidden on erev Shabbat.
+		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Shabbaton: hidden on erev Shabbat.
 			return;
 		}
 
@@ -82,7 +82,7 @@ class MoveBar extends Ui.Drawable {
 	
 	(:buffered)
 	function draw(dc) {
-		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Auto-Shabbat: hidden on erev Shabbat.
+		if (!isVisible || getPropertyValue("MoveBarStyle") == 2 /* HIDDEN */) { // Shabbaton: hidden on erev Shabbat.
 			return;
 		}
 

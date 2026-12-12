@@ -1,4 +1,4 @@
-# Auto-Shabbat
+# Shabbaton · שבתון
 
 A Garmin Connect IQ watch face for the **fēnix 6X** that is the regular
 [Crystal](https://github.com/warmsound/crystal-face) face during the week and
@@ -16,7 +16,7 @@ havdalah, a book for the daf), or words in Hebrew or English.
 Everything is computed on the watch (sun position, Hebrew calendar, daf yomi).
 No phone or internet connection is needed for the Shabbat features.
 
-> Status: early version, tested in the simulator only.
+> Status: early version, worn on a fēnix 6X Sapphire for one Shabbat so far.
 
 | Erev Shabbat (Crystal + candle lighting) | Friday night: next is Shema | Shabbat day: next is havdalah, with seconds | Rosh Hashana, English text labels |
 |---|---|---|---|
@@ -60,29 +60,37 @@ the exit time is rounded up. In tests they match Hebcal to within a minute.
 The location setting uses the position the watch already has (from activities or weather);
 the face never turns GPS on by itself. After travel, check that the location is fresh or pick a city.
 
+## Using the Shabbat part with another watch face
+
+The Shabbat code is self-contained in [source/kodesh/](source/kodesh/) and does not depend on Crystal.
+To add it to another Connect IQ face:
+
+1. Copy `source/kodesh/`, the Hebrew font (`resources/fonts/noto-sans-hebrew-24.*` and its entry in
+   `fonts.xml`), and the `Kodesh*` entries from `properties.xml`, `settings.xml` and `strings.xml`.
+2. At the top of your view's `onUpdate(dc)`:
+   ```
+   Kodesh.setPosition(lat, lon); // the watch's last known position, or null, null
+   var now = Kodesh.nowSec();
+   var mode = Kodesh.mode(now);
+   if (mode == Kodesh.MODE_IN) { KodeshView.draw(dc, now); return; }
+   if (mode == Kodesh.MODE_NONE) { KodeshView.freeFonts(); }
+   // ...your normal face; on MODE_EREV you may call KodeshView.drawCandleLine(dc, x, y)
+   ```
+3. Call `Kodesh.invalidate()` from `onSettingsChanged()`, and optionally `KodeshView.drawSeconds(dc)`
+   from `onPartialUpdate(dc)`.
+
+In this repo those hooks are the only changes to Crystal's own files (`CrystalView.mc`, plus the
+optional seed settings in `CrystalApp.mc` and a hidden move-bar option).
+
 ## Credits and license
 
-Auto-Shabbat is a fork of **[Crystal](https://github.com/warmsound/crystal-face)** by Vince Wong (warmsound)
-and its contributors. The whole weekday face (layout, themes, data fields, goal meters, settings) is
-Crystal's work; this fork adds the Shabbat / Yom Tov mode on top of it. Crystal is licensed under the
-GNU GPL v3, and this fork is distributed under the same license; see [LICENSE.txt](LICENSE.txt).
-Crystal's original README, with its changelog and credits, is kept in [README-crystal.md](README-crystal.md).
-If you like the weekday face, consider supporting Crystal's author (link in that README).
+Shabbaton is a fork of **[Crystal](https://github.com/warmsound/crystal-face)** by Vince Wong (warmsound)
+and its contributors, who wrote the whole weekday face. Like Crystal, it is licensed under the GNU GPL v3
+([LICENSE.txt](LICENSE.txt)). Crystal's original README is kept in [README-crystal.md](README-crystal.md).
 
-Other work this project relies on:
-
-| What | Used for | License |
-|---|---|---|
-| [Noto Sans Hebrew](https://github.com/notofonts/hebrew), Google | Hebrew text on the Shabbat face (bitmap subset) | SIL OFL 1.1, see [resources/fonts/NOTO-SANS-HEBREW-LICENSE.txt](resources/fonts/NOTO-SANS-HEBREW-LICENSE.txt) |
-| *Calendrical Calculations*, Edward M. Reingold and Nachum Dershowitz | Hebrew calendar algorithms (re-implemented, no code copied) | book |
-| [NOAA Solar Calculator](https://gml.noaa.gov/grad/solcalc/) equations (after Jean Meeus, *Astronomical Algorithms*) | sunrise, sunset and depression-angle times (re-implemented) | US government, public domain |
-| [Hebcal](https://www.hebcal.com/) | daf yomi numbering scheme and the reference values in the unit tests (no code copied) | reference only |
-| Fonts that came with Crystal: [Titillium Web](https://fonts.google.com/specimen/Titillium+Web), [Weather Icons](https://erikflowers.github.io/weather-icons/), Noto Sans CJK / Noto Sans, Nanum Gothic | weekday face (time, date, data fields, weather) | SIL OFL 1.1 (as published by their authors) |
-| [connect-iq-sdk-manager-cli](https://github.com/lindell/connect-iq-sdk-manager-cli), Johan Lindell | downloading the Garmin SDK in the build container (not shipped) | build tool |
-| Garmin Connect IQ SDK | building and simulating (not shipped) | Garmin SDK license |
-
-The icons on the Shabbat face (candles, hand over the eyes, three stars, book) are drawn by
-[tools/fonts/make_hebrew_font.py](tools/fonts/make_hebrew_font.py) for this project.
+Hebrew text uses [Noto Sans Hebrew](https://github.com/notofonts/hebrew) (SIL OFL 1.1).
+The calendar and sun calculations follow *Calendrical Calculations* (Reingold & Dershowitz) and the
+NOAA solar equations; results are checked against [Hebcal](https://www.hebcal.com/).
 
 ## Building
 
@@ -93,10 +101,10 @@ docker build -t ciq-dev tools/docker
 docker volume create ciq-sdk
 # One-time, interactive: accept Garmin's SDK agreement, sign in, download SDK + fēnix 6X files
 docker run --rm -it -v ciq-sdk:/root/.Garmin -v "${PWD}:/work" -w /work ciq-dev sh tools/docker/garmin-setup.sh
-.\tools\ciq.ps1 build     # -> bin/AutoShabbat.prg
+.\tools\ciq.ps1 build     # -> bin/Shabbaton.prg
 .\tools\ciq.ps1 test      # unit tests in the headless simulator
 ```
 
 A developer signing key (`developer_key.der`) is generated on first build and is git-ignored.
 
-To install, copy `bin/AutoShabbat.prg` to `GARMIN/APPS/` on the watch over USB.
+To install, copy `bin/Shabbaton.prg` to `GARMIN/APPS/` on the watch over USB.

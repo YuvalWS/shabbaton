@@ -95,7 +95,7 @@ class CrystalView extends Ui.WatchFace {
 
 	private var mTime;
 	var mDataFields;
-	private var mKodeshActive = false; // Auto-Shabbat: Shabbat/Yom Tov face is showing.
+	private var mKodeshActive = false; // Shabbaton: Shabbat/Yom Tov face is showing.
 
 	// Cache references to drawables immediately after layout, to avoid expensive findDrawableById() calls in onUpdate();
 	private var mDrawables as Dictionary<Symbol, Drawable> = {};
@@ -326,7 +326,8 @@ class CrystalView extends Ui.WatchFace {
 			dc.clearClip();
 		}
 
-		// Auto-Shabbat: on Shabbat / Yom Tov draw the kodesh face instead of Crystal.
+		// Shabbaton: on Shabbat / Yom Tov draw the kodesh face instead of Crystal.
+		Kodesh.setPosition(gLocationLat, gLocationLng);
 		var now = Kodesh.nowSec();
 		var kodeshMode = Kodesh.mode(now);
 		mKodeshActive = (kodeshMode == Kodesh.MODE_IN);
@@ -341,7 +342,7 @@ class CrystalView extends Ui.WatchFace {
 		}
 		updateGoalMeters();
 
-		// Auto-Shabbat: on erev Shabbat / Yom Tov the candle-lighting line replaces the move bar.
+		// Shabbaton: on erev Shabbat / Yom Tov the candle-lighting line replaces the move bar.
 		var candleLine = (kodeshMode == Kodesh.MODE_EREV) && Kodesh.boolProp("KodeshShowCandles", true);
 		var moveBar = mDrawables[:MoveBar];
 		if (moveBar != null) {

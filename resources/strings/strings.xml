@@ -1,6 +1,6 @@
 <strings>
 
-	<!-- Auto-Shabbat settings -->
+	<!-- Shabbaton settings -->
 	<string id="KodeshEnabledTitle">Shabbat/Yom Tov face (automatic)</string>
 	<string id="KodeshLanguageTitle">Shabbat face language</string>
 	<string id="KodeshLabelsTitle">Shabbat face labels</string>
@@ -44,7 +44,7 @@
 	<string id="KodeshDiasporaTitle">Diaspora (2-day Yom Tov)</string>
 	<string id="KodeshShowCandlesTitle">Show candle lighting on erev Shabbat/Yom Tov</string>
 
-	<string id="AppName">Auto-Shabbat</string>
+	<string id="AppName">Shabbaton</string>
 	<string id="AppVersionTitle">App Version</string>
 
 	<string id="ThemeTitle">Theme</string>

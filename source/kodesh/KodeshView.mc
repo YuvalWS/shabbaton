@@ -1,5 +1,5 @@
-// Auto-Shabbat - drawing for the Shabbat / Yom Tov face and the erev candle-lighting line.
-// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
+// Shabbaton - drawing for the Shabbat / Yom Tov face and the erev candle-lighting line.
+// Copyright (C) 2026 Shabbaton contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 using Toybox.Graphics as Gfx;

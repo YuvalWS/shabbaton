@@ -1,7 +1,7 @@
-// Auto-Shabbat - Hebrew calendar arithmetic.
+// Shabbaton - Hebrew calendar arithmetic.
 // Algorithms follow Dershowitz & Reingold, "Calendrical Calculations".
 // Dates are R.D. fixed day numbers (1 = Monday, 1 Jan 0001 Gregorian).
-// Copyright (C) 2026 Auto-Shabbat contributors. GPL-3.0-or-later.
+// Copyright (C) 2026 Shabbaton contributors. GPL-3.0-or-later.
 
 import Toybox.Lang;
 

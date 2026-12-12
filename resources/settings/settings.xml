@@ -1,6 +1,6 @@
 <settings>
 
-	<!-- Auto-Shabbat: Shabbat / Yom Tov -->
+	<!-- Shabbaton: Shabbat / Yom Tov -->
 	<setting propertyKey="@Properties.KodeshEnabled" title="@Strings.KodeshEnabledTitle">
 		<settingConfig type="boolean"/>
 	</setting>
