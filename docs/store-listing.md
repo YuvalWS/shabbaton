@@ -28,7 +28,7 @@ Settings: location (the watch's last known position, or a city), candle lighting
 
 Times are rounded to the safe side and checked against Hebcal. Please check them for your location before relying on them.
 
-Free and open source (GPL-3), based on Crystal by warmsound. Source code: <GitHub link>
+Free and open source (GPL-3), based on Crystal by warmsound. Source code: https://github.com/YuvalWS/shabbaton
 
 ## עברית
 
@@ -56,4 +56,4 @@ Free and open source (GPL-3), based on Crystal by warmsound. Source code: <GitHu
 
 הזמנים מעוגלים לחומרה ונבדקו מול Hebcal. כדאי לבדוק אותם למיקום שלכם לפני שסומכים עליהם.
 
-חינמי וקוד פתוח (GPL-3), מבוסס על Crystal של warmsound. קוד המקור: <קישור ל-GitHub>
+חינמי וקוד פתוח (GPL-3), מבוסס על Crystal של warmsound. קוד המקור: https://github.com/YuvalWS/shabbaton
