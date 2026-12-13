@@ -1,6 +1,6 @@
 # Shabbaton · שבתון
 
-A Garmin Connect IQ watch face for the **fēnix 6X** that is the regular
+A Garmin Connect IQ watch face for round 260/280 px MIP Garmin watches (fēnix 6 / 6 Pro / 6X, fēnix 7 / 7 Pro / 7X, Forerunner 255 / 955, Enduro, Enduro 3, Descent Mk2) that is the regular
 [Crystal](https://github.com/warmsound/crystal-face) face during the week and
 switches by itself to a clean Shabbat / Yom Tov face, showing:
 
@@ -16,7 +16,7 @@ havdalah, a book for the daf), or words in Hebrew or English.
 Everything is computed on the watch (sun position, Hebrew calendar, daf yomi).
 No phone or internet connection is needed for the Shabbat features.
 
-> Status: early version, worn on a fēnix 6X Sapphire for one Shabbat so far.
+> Status: early version, worn on a fēnix 6X Sapphire for one Shabbat so far; the other models are built and checked in the simulator only.
 
 | Erev Shabbat (Crystal + candle lighting) | Friday night: next is Shema | Shabbat day: next is havdalah, with seconds | Rosh Hashana, English text labels |
 |---|---|---|---|
@@ -99,9 +99,9 @@ The build runs in Docker, so nothing besides Docker is installed on the host.
 ```powershell
 docker build -t ciq-dev tools/docker
 docker volume create ciq-sdk
-# One-time, interactive: accept Garmin's SDK agreement, sign in, download SDK + fēnix 6X files
+# One-time, interactive: accept Garmin's SDK agreement, sign in, download SDK + device files
 docker run --rm -it -v ciq-sdk:/root/.Garmin -v "${PWD}:/work" -w /work ciq-dev sh tools/docker/garmin-setup.sh
-.\tools\ciq.ps1 build     # -> bin/Shabbaton.prg
+.\tools\ciq.ps1 build [device]     # default fenix6xpro; -> bin/Shabbaton.prg
 .\tools\ciq.ps1 test      # unit tests in the headless simulator
 .\tools\ciq.ps1 export    # -> bin/Shabbaton.iq, the package for the Connect IQ Store
 ```
