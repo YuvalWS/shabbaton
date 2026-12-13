@@ -195,7 +195,7 @@ class CrystalView extends Ui.WatchFace {
 	// Update drawables that use normal font.
 	function updateNormalFont() {
 
-		var city = getPropertyValue("LocalTimeInCity");
+		var city = CITY_TIME_ENABLED ? getPropertyValue("LocalTimeInCity") : null;
 
 		// #78 Setting with value of empty string may cause corresponding property to be null.
 		gNormalFont = Ui.loadResource(((city != null) && (city.length() > 0)) ?

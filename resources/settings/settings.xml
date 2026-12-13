@@ -266,9 +266,6 @@
 		<settingConfig type="boolean"/>
 	</setting>
 
-	<setting propertyKey="@Properties.LocalTimeInCity" title="@Strings.LocalTimeInCityTitle">
-		<settingConfig type="alphaNumeric"/>
-	</setting>
 
 	<setting propertyKey="@Properties.MoveBarStyle" title="@Strings.MoveBarStyleTitle">
 		<settingConfig type="list">

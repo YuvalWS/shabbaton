@@ -75,7 +75,7 @@ class DataArea extends Ui.Drawable {
 		drawGoalIcon(dc, mGoalIconLeftX, mLeftGoalType, mLeftGoalIsValid, Graphics.TEXT_JUSTIFY_LEFT);
 		drawGoalIcon(dc, mGoalIconRightX, mRightGoalType, mRightGoalIsValid, Graphics.TEXT_JUSTIFY_RIGHT);
 
-		var city = getPropertyValue("LocalTimeInCity");
+		var city = CITY_TIME_ENABLED ? getPropertyValue("LocalTimeInCity") : null;
 
 		// #78 Setting with value of empty string may cause corresponding property to be null.
 		if ((city != null) && (city.length() != 0)) {

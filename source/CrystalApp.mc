@@ -11,6 +11,8 @@ import Toybox.Application;
 
 // Shabbaton: weather off for now (Crystal's OpenWeatherMap key is for Crystal itself).
 const WEATHER_ENABLED = false;
+// Shabbaton: "time in another city" off (it asks a server run by Crystal's author).
+const CITY_TIME_ENABLED = false;
 
 typedef PendingWebRequests as Dictionary<String, Boolean>;
 
@@ -195,7 +197,7 @@ class CrystalApp extends App.AppBase {
 
 		// 1. City local time:
 		// City has been specified.
-		var city = getPropertyValue("LocalTimeInCity");
+		var city = CITY_TIME_ENABLED ? getPropertyValue("LocalTimeInCity") : null;
 		
 		// #78 Setting with value of empty string may cause corresponding property to be null.
 		if ((city != null) && (city.length() > 0)) {
