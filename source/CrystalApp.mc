@@ -9,6 +9,9 @@ using Toybox.Application.Properties as Properties;
 import Toybox.Lang;
 import Toybox.Application;
 
+// Shabbaton: weather off for now (Crystal's OpenWeatherMap key is for Crystal itself).
+const WEATHER_ENABLED = false;
+
 typedef PendingWebRequests as Dictionary<String, Boolean>;
 
 typedef FormattedTime as {
@@ -219,7 +222,8 @@ class CrystalApp extends App.AppBase {
 
 		// 2. Weather:
 		// Location must be available, weather or humidity (#113) data field must be shown.
-		if ((gLocationLat != null) &&
+		// Shabbaton: weather is off until the project has its own OpenWeatherMap key (WEATHER_ENABLED).
+		if (WEATHER_ENABLED && (gLocationLat != null) &&
 			(hasField(FIELD_TYPE_WEATHER) || hasField(FIELD_TYPE_HUMIDITY))) {
 
 			var owmCurrent = getStorageValue("OpenWeatherMapCurrent") as OpenWeatherMapCurrentData?;

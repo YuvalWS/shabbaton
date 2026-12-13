@@ -103,8 +103,10 @@ docker volume create ciq-sdk
 docker run --rm -it -v ciq-sdk:/root/.Garmin -v "${PWD}:/work" -w /work ciq-dev sh tools/docker/garmin-setup.sh
 .\tools\ciq.ps1 build     # -> bin/Shabbaton.prg
 .\tools\ciq.ps1 test      # unit tests in the headless simulator
+.\tools\ciq.ps1 export    # -> bin/Shabbaton.iq, the package for the Connect IQ Store
 ```
 
 A developer signing key (`developer_key.der`) is generated on first build and is git-ignored.
+Keep a backup of it: every store update must be signed with the same key.
 
 To install, copy `bin/Shabbaton.prg` to `GARMIN/APPS/` on the watch over USB.
