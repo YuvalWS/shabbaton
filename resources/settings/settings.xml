@@ -1,279 +1,264 @@
 <settings>
 
-	<!-- Shabbaton: Shabbat / Yom Tov -->
-	<setting propertyKey="@Properties.KodeshEnabled" title="@Strings.KodeshEnabledTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshLanguage" title="@Strings.KodeshLanguageTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshHebrew</listEntry>
-			<listEntry value="1">@Strings.KodeshEnglish</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshLabels" title="@Strings.KodeshLabelsTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshLabelsIcons</listEntry>
-			<listEntry value="1">@Strings.KodeshLabelsText</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshShowSeconds" title="@Strings.KodeshShowSecondsTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshShowHebrewDate" title="@Strings.KodeshShowHebrewDateTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshDafChange" title="@Strings.KodeshDafChangeTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshDafMidnight</listEntry>
-			<listEntry value="1">@Strings.KodeshDafHebrew</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshAlways" title="@Strings.KodeshAlwaysTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshLocationMode" title="@Strings.KodeshLocationModeTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshLocationGps</listEntry>
-			<listEntry value="1">@Strings.KodeshLocationCity</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshCity" title="@Strings.KodeshCityTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshCity0</listEntry>
-			<listEntry value="1">@Strings.KodeshCity1</listEntry>
-			<listEntry value="2">@Strings.KodeshCity2</listEntry>
-			<listEntry value="3">@Strings.KodeshCity3</listEntry>
-			<listEntry value="4">@Strings.KodeshCity4</listEntry>
-			<listEntry value="5">@Strings.KodeshCity5</listEntry>
-			<listEntry value="6">@Strings.KodeshCity6</listEntry>
-			<listEntry value="7">@Strings.KodeshCity7</listEntry>
-			<listEntry value="8">@Strings.KodeshCity8</listEntry>
-			<listEntry value="9">@Strings.KodeshCity9</listEntry>
-			<listEntry value="10">@Strings.KodeshCityCustom</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshLat" title="@Strings.KodeshLatTitle">
-		<settingConfig type="numeric" min="-90" max="90"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshLon" title="@Strings.KodeshLonTitle">
-		<settingConfig type="numeric" min="-180" max="180"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshCandleMinutes" title="@Strings.KodeshCandleMinutesTitle">
-		<settingConfig type="numeric" min="-1" max="60"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshShemaOpinion" title="@Strings.KodeshShemaTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshShemaGra</listEntry>
-			<listEntry value="1">@Strings.KodeshShemaMga</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshExitMethod" title="@Strings.KodeshExitTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.KodeshExit85</listEntry>
-			<listEntry value="1">@Strings.KodeshExit7083</listEntry>
-			<listEntry value="2">@Strings.KodeshExitMinutes</listEntry>
-			<listEntry value="3">@Strings.KodeshExitRt</listEntry>
-		</settingConfig>
-	</setting>
-	<setting propertyKey="@Properties.KodeshExitMinutes" title="@Strings.KodeshExitMinutesTitle">
-		<settingConfig type="numeric" min="0" max="120"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshDiaspora" title="@Strings.KodeshDiasporaTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-	<setting propertyKey="@Properties.KodeshShowCandles" title="@Strings.KodeshShowCandlesTitle">
-		<settingConfig type="boolean"/>
-	</setting>
+	<!-- Shabbaton: the Shabbat / Yom Tov face. -->
+	<group id="ShabbatGroup" title="@Strings.ShabbatGroupTitle" description="@Strings.ShabbatGroupDescription">
+		<setting propertyKey="@Properties.KodeshEnabled" title="@Strings.KodeshEnabledTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshLanguage" title="@Strings.KodeshLanguageTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshHebrew</listEntry>
+				<listEntry value="1">@Strings.KodeshEnglish</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshLabels" title="@Strings.KodeshLabelsTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshLabelsIcons</listEntry>
+				<listEntry value="1">@Strings.KodeshLabelsText</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshShowSeconds" title="@Strings.KodeshShowSecondsTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshShowHebrewDate" title="@Strings.KodeshShowHebrewDateTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshDafChange" title="@Strings.KodeshDafChangeTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshDafMidnight</listEntry>
+				<listEntry value="1">@Strings.KodeshDafHebrew</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshShowCandles" title="@Strings.KodeshShowCandlesTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshDiaspora" title="@Strings.KodeshDiasporaTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshLocationMode" title="@Strings.KodeshLocationModeTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshLocationGps</listEntry>
+				<listEntry value="1">@Strings.KodeshLocationCity</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshCity" title="@Strings.KodeshCityTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshCity0</listEntry>
+				<listEntry value="1">@Strings.KodeshCity1</listEntry>
+				<listEntry value="2">@Strings.KodeshCity2</listEntry>
+				<listEntry value="3">@Strings.KodeshCity3</listEntry>
+				<listEntry value="4">@Strings.KodeshCity4</listEntry>
+				<listEntry value="5">@Strings.KodeshCity5</listEntry>
+				<listEntry value="6">@Strings.KodeshCity6</listEntry>
+				<listEntry value="7">@Strings.KodeshCity7</listEntry>
+				<listEntry value="8">@Strings.KodeshCity8</listEntry>
+				<listEntry value="9">@Strings.KodeshCity9</listEntry>
+				<listEntry value="10">@Strings.KodeshCityCustom</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshLat" title="@Strings.KodeshLatTitle">
+			<settingConfig type="numeric" min="-90" max="90"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshLon" title="@Strings.KodeshLonTitle">
+			<settingConfig type="numeric" min="-180" max="180"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshCandleMinutes" title="@Strings.KodeshCandleMinutesTitle">
+			<settingConfig type="numeric" min="-1" max="60"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshShemaOpinion" title="@Strings.KodeshShemaTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshShemaGra</listEntry>
+				<listEntry value="1">@Strings.KodeshShemaMga</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshExitMethod" title="@Strings.KodeshExitTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshExit85</listEntry>
+				<listEntry value="1">@Strings.KodeshExit7083</listEntry>
+				<listEntry value="2">@Strings.KodeshExitMinutes</listEntry>
+				<listEntry value="3">@Strings.KodeshExitRt</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.KodeshExitMinutes" title="@Strings.KodeshExitMinutesTitle">
+			<settingConfig type="numeric" min="0" max="120"/>
+		</setting>
+		<setting propertyKey="@Properties.KodeshAlways" title="@Strings.KodeshAlwaysTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+	</group>
+
+	<!-- Crystal: the weekday face. -->
+	<group id="WeekdayGroup" title="@Strings.WeekdayGroupTitle" description="@Strings.WeekdayGroupDescription">
+		<setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.ThemeBlueDark</listEntry>
+				<listEntry value="1">@Strings.ThemePinkDark</listEntry>
+				<listEntry value="7">@Strings.ThemeRedDark</listEntry>
+				<listEntry value="2">@Strings.ThemeGreenDark</listEntry>
+				<listEntry value="4">@Strings.ThemeCornflowerBlueDark</listEntry>
+				<listEntry value="5">@Strings.ThemeLemonCreamDark</listEntry>
+				<listEntry value="12">@Strings.ThemeVividYellowDark</listEntry>
+				<listEntry value="14">@Strings.ThemeCornYellowDark</listEntry>
+				<listEntry value="6">@Strings.ThemeDaygloOrangeDark</listEntry>
+				<listEntry value="8">@Strings.ThemeMonoDark</listEntry>
+				<listEntry value="3">@Strings.ThemeMonoLight</listEntry>
+				<listEntry value="9">@Strings.ThemeBlueLight</listEntry>
+				<listEntry value="10">@Strings.ThemeGreenLight</listEntry>
+				<listEntry value="11">@Strings.ThemeRedLight</listEntry>
+				<listEntry value="13">@Strings.ThemeDaygloOrangeLight</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.LeftGoalType" title="@Strings.LeftGoalMeterTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.Steps</listEntry>
+				<listEntry value="1">@Strings.FloorsClimbed</listEntry>
+				<listEntry value="2">@Strings.ActiveMinutes</listEntry>
+				<listEntry value="-1">@Strings.Battery</listEntry>
+				<listEntry value="-2">@Strings.CaloriesManualGoal</listEntry>
+				<listEntry value="-3">@Strings.Off</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.RightGoalType" title="@Strings.RightGoalMeterTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.Steps</listEntry>
+				<listEntry value="1">@Strings.FloorsClimbed</listEntry>
+				<listEntry value="2">@Strings.ActiveMinutes</listEntry>
+				<listEntry value="-1">@Strings.Battery</listEntry>
+				<listEntry value="-2">@Strings.CaloriesManualGoal</listEntry>
+				<listEntry value="-3">@Strings.Off</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.GoalMeterStyle" title="@Strings.GoalMeterStyleTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.AllSegments</listEntry>
+				<listEntry value="1">@Strings.AllSegmentsMerged</listEntry>
+				<listEntry value="3">@Strings.FilledSegments</listEntry>
+				<listEntry value="4">@Strings.FilledSegmentsMerged</listEntry>
+				<listEntry value="2">@Strings.Hidden</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.GoalMeterDigitsStyle" title="@Strings.MeterDigitsStyleTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.CurrentTarget</listEntry>
+				<listEntry value="1">@Strings.Current</listEntry>
+				<listEntry value="2">@Strings.Hidden</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.CaloriesGoal" title="@Strings.CaloriesGoalTitle">
+			<settingConfig type="numeric" min="1" max="10000" required="true"/>
+		</setting>
+		<setting propertyKey="@Properties.FieldCount" title="@Strings.FieldCountTitle">
+			<settingConfig type="numeric" min="0" max="3" required="true"/>
+		</setting>
+		<setting propertyKey="@Properties.Field1Type" title="@Strings.DataField1Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.HeartRate</listEntry>
+				<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
+				<listEntry value="1">@Strings.Battery</listEntry>
+				<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.Calories</listEntry>
+				<listEntry value="4">@Strings.Distance</listEntry>
+				<listEntry value="5">@Strings.Alarms</listEntry>
+				<listEntry value="6">@Strings.Altitude</listEntry>
+				<listEntry value="12">@Strings.Pressure</listEntry>
+				<listEntry value="7">@Strings.Temperature</listEntry>
+				<listEntry value="10">@Strings.SunriseSunset</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.Field2Type" title="@Strings.DataField2Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.HeartRate</listEntry>
+				<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
+				<listEntry value="1">@Strings.Battery</listEntry>
+				<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.Calories</listEntry>
+				<listEntry value="4">@Strings.Distance</listEntry>
+				<listEntry value="5">@Strings.Alarms</listEntry>
+				<listEntry value="6">@Strings.Altitude</listEntry>
+				<listEntry value="12">@Strings.Pressure</listEntry>
+				<listEntry value="7">@Strings.Temperature</listEntry>
+				<listEntry value="10">@Strings.SunriseSunset</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.Field3Type" title="@Strings.DataField3Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.HeartRate</listEntry>
+				<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
+				<listEntry value="1">@Strings.Battery</listEntry>
+				<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.Calories</listEntry>
+				<listEntry value="4">@Strings.Distance</listEntry>
+				<listEntry value="5">@Strings.Alarms</listEntry>
+				<listEntry value="6">@Strings.Altitude</listEntry>
+				<listEntry value="12">@Strings.Pressure</listEntry>
+				<listEntry value="7">@Strings.Temperature</listEntry>
+				<listEntry value="10">@Strings.SunriseSunset</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.IndicatorCount" title="@Strings.IndicatorCountTitle">
+			<settingConfig type="numeric" min="0" max="3" required="true"/>
+		</setting>
+		<setting propertyKey="@Properties.Indicator1Type" title="@Strings.Indicator1Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.Bluetooth</listEntry>
+				<listEntry value="1">@Strings.Alarms</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
+				<listEntry value="4">@Strings.Battery</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.Indicator2Type" title="@Strings.Indicator2Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.Bluetooth</listEntry>
+				<listEntry value="1">@Strings.Alarms</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
+				<listEntry value="4">@Strings.Battery</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.Indicator3Type" title="@Strings.Indicator3Title">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.Bluetooth</listEntry>
+				<listEntry value="1">@Strings.Alarms</listEntry>
+				<listEntry value="2">@Strings.Notifications</listEntry>
+				<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
+				<listEntry value="4">@Strings.Battery</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.HoursColourOverride" title="@Strings.HoursColourTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.FromTheme</listEntry>
+				<listEntry value="1">@Strings.MonoHighlight</listEntry>
+				<listEntry value="2">@Strings.Mono</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.MinutesColourOverride" title="@Strings.MinutesColourTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.FromTheme</listEntry>
+				<listEntry value="1">@Strings.MonoHighlight</listEntry>
+				<listEntry value="2">@Strings.Mono</listEntry>
+			</settingConfig>
+		</setting>
+		<setting propertyKey="@Properties.HideHoursLeadingZero" title="@Strings.HideHoursLeadingZeroTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.HideSeconds" title="@Strings.HideSecondsTitle">
+			<settingConfig type="boolean"/>
+		</setting>
+		<setting propertyKey="@Properties.MoveBarStyle" title="@Strings.MoveBarStyleTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.AllSegments</listEntry>
+				<listEntry value="1">@Strings.FilledSegments</listEntry>
+				<listEntry value="2">@Strings.Hidden</listEntry>
+			</settingConfig>
+		</setting>
+	</group>
 
 	<setting propertyKey="@Properties.AppVersion" title="@Strings.AppVersionTitle">
 		<settingConfig type="alphaNumeric" readonly="true"/>
 	</setting>
-
-	<setting propertyKey="@Properties.Theme" title="@Strings.ThemeTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.ThemeBlueDark</listEntry>
-			<listEntry value="1">@Strings.ThemePinkDark</listEntry>
-			<listEntry value="7">@Strings.ThemeRedDark</listEntry>
-			<listEntry value="2">@Strings.ThemeGreenDark</listEntry>
-			<listEntry value="4">@Strings.ThemeCornflowerBlueDark</listEntry>
-			<listEntry value="5">@Strings.ThemeLemonCreamDark</listEntry>
-			<listEntry value="12">@Strings.ThemeVividYellowDark</listEntry>
-			<listEntry value="14">@Strings.ThemeCornYellowDark</listEntry>
-			<listEntry value="6">@Strings.ThemeDaygloOrangeDark</listEntry>
-			<listEntry value="8">@Strings.ThemeMonoDark</listEntry>
-			<listEntry value="3">@Strings.ThemeMonoLight</listEntry>
-			<listEntry value="9">@Strings.ThemeBlueLight</listEntry>
-			<listEntry value="10">@Strings.ThemeGreenLight</listEntry>
-			<listEntry value="11">@Strings.ThemeRedLight</listEntry>
-			<listEntry value="13">@Strings.ThemeDaygloOrangeLight</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.LeftGoalType" title="@Strings.LeftGoalMeterTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.Steps</listEntry>
-			<listEntry value="1">@Strings.FloorsClimbed</listEntry>
-			<listEntry value="2">@Strings.ActiveMinutes</listEntry>
-			<listEntry value="-1">@Strings.Battery</listEntry>
-			<listEntry value="-2">@Strings.CaloriesManualGoal</listEntry>
-			<listEntry value="-3">@Strings.Off</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.RightGoalType" title="@Strings.RightGoalMeterTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.Steps</listEntry>
-			<listEntry value="1">@Strings.FloorsClimbed</listEntry>
-			<listEntry value="2">@Strings.ActiveMinutes</listEntry>
-			<listEntry value="-1">@Strings.Battery</listEntry>
-			<listEntry value="-2">@Strings.CaloriesManualGoal</listEntry>
-			<listEntry value="-3">@Strings.Off</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.GoalMeterStyle" title="@Strings.GoalMeterStyleTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.AllSegments</listEntry>
-			<listEntry value="1">@Strings.AllSegmentsMerged</listEntry>
-			<listEntry value="3">@Strings.FilledSegments</listEntry>
-			<listEntry value="4">@Strings.FilledSegmentsMerged</listEntry>
-			<listEntry value="2">@Strings.Hidden</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.GoalMeterDigitsStyle" title="@Strings.MeterDigitsStyleTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.CurrentTarget</listEntry>
-			<listEntry value="1">@Strings.Current</listEntry>
-			<listEntry value="2">@Strings.Hidden</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.CaloriesGoal" title="@Strings.CaloriesGoalTitle">
-		<settingConfig type="numeric" min="1" max="10000" required="true"/>
-	</setting>
-
-	<setting propertyKey="@Properties.FieldCount" title="@Strings.FieldCountTitle">
-		<settingConfig type="numeric" min="0" max="3" required="true"/>
-	</setting>
-
-	<setting propertyKey="@Properties.Field1Type" title="@Strings.DataField1Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.HeartRate</listEntry>
-			<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
-			<listEntry value="1">@Strings.Battery</listEntry>
-			<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.Calories</listEntry>
-			<listEntry value="4">@Strings.Distance</listEntry>
-			<listEntry value="5">@Strings.Alarms</listEntry>
-			<listEntry value="6">@Strings.Altitude</listEntry>
-			<listEntry value="12">@Strings.Pressure</listEntry>
-			<listEntry value="7">@Strings.Temperature</listEntry>
-			<listEntry value="10">@Strings.SunriseSunset</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.Field2Type" title="@Strings.DataField2Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.HeartRate</listEntry>
-			<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
-			<listEntry value="1">@Strings.Battery</listEntry>
-			<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.Calories</listEntry>
-			<listEntry value="4">@Strings.Distance</listEntry>
-			<listEntry value="5">@Strings.Alarms</listEntry>
-			<listEntry value="6">@Strings.Altitude</listEntry>
-			<listEntry value="12">@Strings.Pressure</listEntry>
-			<listEntry value="7">@Strings.Temperature</listEntry>
-			<listEntry value="10">@Strings.SunriseSunset</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.Field3Type" title="@Strings.DataField3Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.HeartRate</listEntry>
-			<listEntry value="9">@Strings.HeartRateLive5s</listEntry>
-			<listEntry value="1">@Strings.Battery</listEntry>
-			<listEntry value="8">@Strings.BatteryHidePercentage</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.Calories</listEntry>
-			<listEntry value="4">@Strings.Distance</listEntry>
-			<listEntry value="5">@Strings.Alarms</listEntry>
-			<listEntry value="6">@Strings.Altitude</listEntry>
-			<listEntry value="12">@Strings.Pressure</listEntry>
-			<listEntry value="7">@Strings.Temperature</listEntry>
-			<listEntry value="10">@Strings.SunriseSunset</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.IndicatorCount" title="@Strings.IndicatorCountTitle">
-		<settingConfig type="numeric" min="0" max="3" required="true"/>
-	</setting>
-
-	<setting propertyKey="@Properties.Indicator1Type" title="@Strings.Indicator1Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.Bluetooth</listEntry>
-			<listEntry value="1">@Strings.Alarms</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
-			<listEntry value="4">@Strings.Battery</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.Indicator2Type" title="@Strings.Indicator2Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.Bluetooth</listEntry>
-			<listEntry value="1">@Strings.Alarms</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
-			<listEntry value="4">@Strings.Battery</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.Indicator3Type" title="@Strings.Indicator3Title">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.Bluetooth</listEntry>
-			<listEntry value="1">@Strings.Alarms</listEntry>
-			<listEntry value="2">@Strings.Notifications</listEntry>
-			<listEntry value="3">@Strings.BluetoothOrNotifications</listEntry>
-			<listEntry value="4">@Strings.Battery</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.HoursColourOverride" title="@Strings.HoursColourTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.FromTheme</listEntry>
-			<listEntry value="1">@Strings.MonoHighlight</listEntry>
-			<listEntry value="2">@Strings.Mono</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.MinutesColourOverride" title="@Strings.MinutesColourTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.FromTheme</listEntry>
-			<listEntry value="1">@Strings.MonoHighlight</listEntry>
-			<listEntry value="2">@Strings.Mono</listEntry>
-		</settingConfig>
-	</setting>
-
-	<setting propertyKey="@Properties.HideHoursLeadingZero" title="@Strings.HideHoursLeadingZeroTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-
-	<setting propertyKey="@Properties.HideSeconds" title="@Strings.HideSecondsTitle">
-		<settingConfig type="boolean"/>
-	</setting>
-
-
-	<setting propertyKey="@Properties.MoveBarStyle" title="@Strings.MoveBarStyleTitle">
-		<settingConfig type="list">
-			<listEntry value="0">@Strings.AllSegments</listEntry>
-			<listEntry value="1">@Strings.FilledSegments</listEntry>
-			<listEntry value="2">@Strings.Hidden</listEntry>
-		</settingConfig>
-	</setting>
-
 
 </settings>

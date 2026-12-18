@@ -35,7 +35,7 @@ No phone or internet connection is needed for the Shabbat features.
 
 ## Settings
 
-All settings are in the Connect IQ app (or Garmin Express), at the top of the list:
+All settings are in the Connect IQ app (or Garmin Express). The Shabbat settings are in their own group, **Shabbat / Yom Tov face**, above the weekday group, **Weekday face (Crystal)**:
 
 | Setting | Options (default first) |
 |---|---|
@@ -45,7 +45,6 @@ All settings are in the Connect IQ app (or Garmin Express), at the top of the li
 | Seconds on the Shabbat face | off / on |
 | Hebrew date on the Shabbat face | on / off |
 | Daf yomi changes | at midnight / with the Hebrew date (at nightfall) |
-| Always show the Shabbat face | off / on (for trying it out on a weekday) |
 | Location | watch's last known position with the city as fallback / city only |
 | City | Jerusalem, Tel Aviv, Haifa, Beer Sheva, Petah Tikva, Netanya, Ashdod, Modiin, Rishon LeZion, Eilat, custom lat/lon |
 | Candle lighting | city default (Jerusalem 40, Haifa 30, others 20 min) or N minutes before sunset |
@@ -53,6 +52,7 @@ All settings are in the Connect IQ app (or Garmin Express), at the top of the li
 | Exit (havdalah) | tzeit 8.5° / 7.083° / N minutes after sunset / Rabbeinu Tam 72 min |
 | Diaspora | off (1-day Yom Tov) / on (2-day) |
 | Candle-lighting line on erev | on / off |
+| Always show the Shabbat face | off / on (for trying it out on a weekday) |
 
 Times are rounded to the safe side: candle lighting and sof zman shema are rounded down,
 the exit time is rounded up. In tests they match Hebcal to within a minute.

@@ -1,17 +1,21 @@
 <strings>
 
 	<!-- Shabbaton settings -->
-	<string id="KodeshEnabledTitle">Shabbat/Yom Tov face (automatic)</string>
-	<string id="KodeshLanguageTitle">Shabbat face language</string>
-	<string id="KodeshLabelsTitle">Shabbat face labels</string>
+	<string id="ShabbatGroupTitle">Shabbat / Yom Tov face</string>
+	<string id="ShabbatGroupDescription">Shown automatically from candle lighting until havdalah.</string>
+	<string id="WeekdayGroupTitle">Weekday face (Crystal)</string>
+	<string id="WeekdayGroupDescription">Shown the rest of the week.</string>
+	<string id="KodeshEnabledTitle">Switch automatically on Shabbat/Yom Tov</string>
+	<string id="KodeshLanguageTitle">Language</string>
+	<string id="KodeshLabelsTitle">Labels</string>
 	<string id="KodeshLabelsIcons">Icons</string>
 	<string id="KodeshLabelsText">Text</string>
-	<string id="KodeshShowSecondsTitle">Shabbat face: show seconds</string>
-	<string id="KodeshShowHebrewDateTitle">Shabbat face: show Hebrew date</string>
+	<string id="KodeshShowSecondsTitle">Show seconds</string>
+	<string id="KodeshShowHebrewDateTitle">Show Hebrew date</string>
 	<string id="KodeshDafChangeTitle">Daf yomi changes</string>
 	<string id="KodeshDafMidnight">At midnight</string>
 	<string id="KodeshDafHebrew">With the Hebrew date (at nightfall)</string>
-	<string id="KodeshAlwaysTitle">Always show the Shabbat face (for testing)</string>
+	<string id="KodeshAlwaysTitle">Always show the Shabbat face (to try it out)</string>
 	<string id="KodeshHebrew">Hebrew</string>
 	<string id="KodeshEnglish">English</string>
 	<string id="KodeshLocationModeTitle">Location for zmanim</string>
