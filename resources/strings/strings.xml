@@ -11,7 +11,12 @@
 	<string id="KodeshLabelsIcons">Icons</string>
 	<string id="KodeshLabelsText">Text</string>
 	<string id="KodeshShowSecondsTitle">Show seconds</string>
-	<string id="KodeshShowHebrewDateTitle">Show Hebrew date</string>
+	<string id="KodeshDateFormatTitle">Date</string>
+	<string id="KodeshDateBoth">Hebrew day and month | civil day and month</string>
+	<string id="KodeshDateHebrewYear">Hebrew day, month and year</string>
+	<string id="KodeshDateHebrew">Hebrew day and month</string>
+	<string id="KodeshDateCivilYear">Civil day, month and year</string>
+	<string id="KodeshDateOff">Off</string>
 	<string id="KodeshDafChangeTitle">Daf yomi changes</string>
 	<string id="KodeshDafMidnight">At midnight</string>
 	<string id="KodeshDafHebrew">With the Hebrew date (at nightfall)</string>

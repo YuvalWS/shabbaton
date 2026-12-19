@@ -73,13 +73,13 @@ module KodeshText {
 	}
 
 	// e.g. "י״ח כסלו תשפ״ז" or "18 Kislev 5787". h = [year, month, day].
-	function hebrewDate(h as Array<Number>, hebrew as Boolean, leap as Boolean) as String {
+	function hebrewDate(h as Array<Number>, hebrew as Boolean, leap as Boolean, withYear as Boolean) as String {
 		if (hebrew) {
 			var month = (h[1] == HebCal.ADAR && leap) ? "אדר א׳" : MONTHS_HE[h[1]];
-			return gematria(h[2]) + " " + month + " " + gematria(h[0] % 1000);
+			return gematria(h[2]) + " " + month + (withYear ? " " + gematria(h[0] % 1000) : "");
 		}
 		var monthEn = (h[1] == HebCal.ADAR && leap) ? "Adar I" : MONTHS_EN[h[1]];
-		return h[2] + " " + monthEn + " " + h[0];
+		return h[2] + " " + monthEn + (withYear ? " " + h[0] : "");
 	}
 
 	// daf = [masechetIndex, daf].

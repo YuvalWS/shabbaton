@@ -4,17 +4,17 @@ Text for the store page. The app icon is [store-icon.png](store-icon.png).
 
 ## English
 
-**Title:** Shabbaton
+**Title:** Shabbaton - Automatic Shabbat Watch Face
 
 **Description:**
 
-A watch face that knows when it's Shabbat.
+A watch face that knows when it's Shabbat. An automatic Shabbat (Shabbos, Sabbath) and Yom Tov mode for Garmin, with zmanim, candle lighting, havdalah, the Hebrew date and daf yomi, all calculated on the watch.
 
 During the week it is the full-featured Crystal face. On Shabbat and Yom Tov it switches by itself to a clean, calm face, and switches back after havdalah. No app to open, no button to press.
 
 The Shabbat face shows:
 • a large clock (seconds optional)
-• the Hebrew date
+• the date: Hebrew, civil, or both (your choice)
 • the next time that matters: sof zman kriat shema, then havdalah. On a two-day Yom Tov, the next candle lighting
 • today's daf yomi
 
@@ -32,17 +32,17 @@ Free and open source (GPL-3), based on Crystal by warmsound. Source code: https:
 
 ## עברית
 
-**שם:** שבתון
+**שם:** שבתון - שעון שבת אוטומטי
 
 **תיאור:**
 
-שעון שיודע מתי שבת.
+שעון שיודע מתי שבת. מצב שבת ויום טוב אוטומטי לשעוני Garmin, עם זמני היום, הדלקת נרות, הבדלה, תאריך עברי ודף יומי, הכל מחושב בשעון.
 
 ביום חול זה שעון Crystal המלא. בשבת וביום טוב הוא עובר לבד לתצוגה נקייה ושקטה, וחוזר אחרי הבדלה. אין אפליקציה לפתוח ואין כפתור ללחוץ.
 
 בתצוגת השבת:
 • שעה גדולה (שניות לבחירה)
-• תאריך עברי
+• תאריך: עברי, לועזי, או שניהם (לבחירה)
 • הזמן הבא שחשוב: סוף זמן קריאת שמע, אחר כך הבדלה. ביום טוב של יומיים, הדלקת הנרות הבאה
 • הדף היומי
 

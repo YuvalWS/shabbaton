@@ -1,10 +1,12 @@
-# Shabbaton · שבתון
+# Shabbaton · שבתון: automatic Shabbat watch face for Garmin
 
-A Garmin Connect IQ watch face for round 260/280 px MIP Garmin watches (fēnix 6 / 6 Pro / 6X, fēnix 7 / 7 Pro / 7X, Forerunner 255 / 955, Enduro, Enduro 3, Descent Mk2) that is the regular
+Shabbaton is a free, open-source Shabbat / Shabbos / Yom Tov mode for Garmin watches: zmanim, candle lighting, havdalah, the Hebrew date and daf yomi, calculated on the watch. Install it from the [Connect IQ Store](https://apps.garmin.com/apps/22261933-680c-4370-a044-731902c4f182).
+
+It is a Garmin Connect IQ watch face for round 260/280 px MIP Garmin watches (fēnix 6 / 6 Pro / 6X, fēnix 7 / 7 Pro / 7X, Forerunner 255 / 955, Enduro, Enduro 3, Descent Mk2) that is the regular
 [Crystal](https://github.com/warmsound/crystal-face) face during the week and
 switches by itself to a clean Shabbat / Yom Tov face, showing:
 
-- Hebrew date and a large clock (seconds optional)
+- the date (Hebrew, civil or both) and a large clock (seconds optional)
 - the next time that matters: סוף זמן קריאת שמע until it passes, then הבדלה, or, inside a
   multi-day block, the next candle lighting (after nightfall into Yom Tov, before sunset into Shabbat)
 - דף יומי (short masechet name)
@@ -43,7 +45,7 @@ All settings are in the Connect IQ app (or Garmin Express). The Shabbat settings
 | Language | Hebrew / English |
 | Labels | icons / text |
 | Seconds on the Shabbat face | off / on |
-| Hebrew date on the Shabbat face | on / off |
+| Date | Hebrew day and month \| civil day and month / Hebrew with year / Hebrew without year / civil with year / off |
 | Daf yomi changes | at midnight / with the Hebrew date (at nightfall) |
 | Location | watch's last known position with the city as fallback / city only |
 | City | Jerusalem, Tel Aviv, Haifa, Beer Sheva, Petah Tikva, Netanya, Ashdod, Modiin, Rishon LeZion, Eilat, custom lat/lon |

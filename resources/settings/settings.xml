@@ -20,8 +20,14 @@
 		<setting propertyKey="@Properties.KodeshShowSeconds" title="@Strings.KodeshShowSecondsTitle">
 			<settingConfig type="boolean"/>
 		</setting>
-		<setting propertyKey="@Properties.KodeshShowHebrewDate" title="@Strings.KodeshShowHebrewDateTitle">
-			<settingConfig type="boolean"/>
+		<setting propertyKey="@Properties.KodeshDateFormat" title="@Strings.KodeshDateFormatTitle">
+			<settingConfig type="list">
+				<listEntry value="0">@Strings.KodeshDateBoth</listEntry>
+				<listEntry value="1">@Strings.KodeshDateHebrewYear</listEntry>
+				<listEntry value="2">@Strings.KodeshDateHebrew</listEntry>
+				<listEntry value="3">@Strings.KodeshDateCivilYear</listEntry>
+				<listEntry value="4">@Strings.KodeshDateOff</listEntry>
+			</settingConfig>
 		</setting>
 		<setting propertyKey="@Properties.KodeshDafChange" title="@Strings.KodeshDafChangeTitle">
 			<settingConfig type="list">

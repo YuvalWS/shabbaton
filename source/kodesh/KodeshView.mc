@@ -83,11 +83,7 @@ module KodeshView {
 			dc.drawText(cx, h * 8 / 100, textFont(), s[0], Gfx.TEXT_JUSTIFY_CENTER);
 		}
 
-		// Hebrew date (optional).
-		if (Kodesh.boolProp("KodeshShowHebrewDate", true)) {
-			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
-			dc.drawText(cx, h * 20 / 100, textFont(), s[1], Gfx.TEXT_JUSTIFY_CENTER);
-		}
+		drawDate(dc, cx, h * 20 / 100, now, s);
 
 		// Time, as big as the system allows; seconds optional, smaller, to its right.
 		var info = Gregorian.info(new Time.Moment(now), Time.FORMAT_SHORT);
@@ -124,6 +120,63 @@ module KodeshView {
 			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
 			dc.drawText(cx, h * 81 / 100, textFont(), s[2], Gfx.TEXT_JUSTIFY_CENTER);
 		}
+	}
+
+	// Date row formats (KodeshDateFormat).
+	enum {
+		DATE_BOTH,        // Hebrew day + month, then civil day + month (default)
+		DATE_HEBREW_YEAR, // Hebrew day, month, year
+		DATE_HEBREW,      // Hebrew day + month
+		DATE_CIVIL_YEAR,  // civil day, month, year
+		DATE_OFF
+	}
+
+	// Civil date: "19.12" / "19.12.2026" with Hebrew labels, "19 Dec" / "19 Dec 2026" with English.
+	function civilDate(now as Number, withYear as Boolean) as String {
+		if (Kodesh.isHebrew()) {
+			var i = Gregorian.info(new Time.Moment(now), Time.FORMAT_SHORT);
+			return i.day + "." + i.month + (withYear ? "." + i.year : "");
+		}
+		var m = Gregorian.info(new Time.Moment(now), Time.FORMAT_MEDIUM);
+		return m.day + " " + m.month + (withYear ? " " + m.year : "");
+	}
+
+	// The date row, top at y. Hebrew letters use the bundled font; digits always use a system font.
+	function drawDate(dc, cx as Number, y as Number, now as Number, s as Array) as Void {
+		var fmt = Kodesh.intProp("KodeshDateFormat", DATE_BOTH);
+		if (fmt == DATE_OFF) {
+			return;
+		}
+		dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_TRANSPARENT);
+		var jf = textFont();
+		var cf = Gfx.FONT_TINY;
+		var mid = y + dc.getFontHeight(jf) / 2;
+		var centre = Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER;
+		if (fmt == DATE_CIVIL_YEAR) {
+			dc.drawText(cx, mid, cf, civilDate(now, true), centre);
+			return;
+		}
+		if (fmt != DATE_BOTH) {
+			dc.drawText(cx, mid, jf, s[(fmt == DATE_HEBREW_YEAR) ? 1 : 4], centre);
+			return;
+		}
+		// Both: Hebrew date first in reading order, then the civil one, as one centred group.
+		var jewish = s[4];
+		var civil = civilDate(now, false);
+		var sep = "|";
+		var gap = 8;
+		var jw = dc.getTextWidthInPixels(jewish, jf);
+		var cw = dc.getTextWidthInPixels(civil, cf);
+		var sw = dc.getTextWidthInPixels(sep, cf);
+		var x = cx - (jw + cw + sw + 2 * gap) / 2;
+		var he = Kodesh.isHebrew();
+		var vc = Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER;
+		// Right-to-left: civil on the left, Hebrew on the right.
+		dc.drawText(x, mid, he ? cf : jf, he ? civil : jewish, vc);
+		x += (he ? cw : jw) + gap;
+		dc.drawText(x, mid, cf, sep, vc);
+		x += sw + gap;
+		dc.drawText(x, mid, he ? jf : cf, he ? jewish : civil, vc);
 	}
 
 	function drawSecondsText(dc, sec as Number) as Void {
