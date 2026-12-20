@@ -7,8 +7,16 @@ using Toybox.Time;
 using Toybox.Time.Gregorian;
 using Toybox.Application as App;
 using Toybox.System as Sys;
+using Toybox.Math;
 
 module KodeshView {
+
+	// Row tops, in percent of the screen height (KodeshLayoutTests checks the widest text fits).
+	const Y_GREETING = 8;
+	const Y_DATE = 20;
+	const Y_NEXT = 69;
+	const Y_DAF = 80;
+	const Y_DAF_TEXT = 81;
 
 	var mKodeshFont = null;
 
@@ -51,15 +59,40 @@ module KodeshView {
 		dc.drawText(he ? cx - gap : cx + gap, yv, valueFont, value, he ? Gfx.TEXT_JUSTIFY_RIGHT : Gfx.TEXT_JUSTIFY_LEFT);
 	}
 
-	// Centre a label + value pair as one group.
-	function centredRow(dc, cx as Number, y as Number, label as String, value as String, labelFont, valueFont, labelColour, valueColour) as Void {
-		var gap = 10;
+	// Pixels kept clear between text and the round edge of the screen.
+	const EDGE_MARGIN = 4;
+	// Gap between a label and its value in a centred row.
+	const ROW_GAP = 6;
+
+	// Width available to a row whose font box spans [top, top + height) on a round screen of the
+	// given size: the chord at the narrower of the two glyph lines, a quarter in from the box edges.
+	function room(size as Number, top as Number, height as Number) as Number {
+		var r = size / 2.0;
+		var dy1 = (top + height / 4.0 - r).abs();
+		var dy2 = (top + height * 3 / 4.0 - r).abs();
+		var dy = (dy1 > dy2) ? dy1 : dy2;
+		if (dy >= r) {
+			return 0;
+		}
+		return (2 * Math.sqrt(r * r - dy * dy)).toNumber() - 2 * EDGE_MARGIN;
+	}
+
+	function maxHeight(dc, f1, f2) as Number {
+		var a = dc.getFontHeight(f1);
+		var b = dc.getFontHeight(f2);
+		return (a > b) ? a : b;
+	}
+
+	// Centre a label + value pair as one group. Returns the group's width.
+	function centredRow(dc, cx as Number, y as Number, label as String, value as String, labelFont, valueFont, labelColour, valueColour) as Number {
+		var gap = ROW_GAP;
 		var lw = dc.getTextWidthInPixels(label, labelFont);
 		var vw = dc.getTextWidthInPixels(value, valueFont);
 		var total = lw + gap + vw;
 		// The split point sits between label and value, so the whole group is centred.
 		var split = Kodesh.isHebrew() ? cx - total / 2 + vw + gap / 2 : cx - total / 2 + lw + gap / 2;
 		row(dc, split, y, label, value, labelFont, valueFont, labelColour, valueColour);
+		return total;
 	}
 
 	function draw(dc, now as Number) as Void {
@@ -80,10 +113,10 @@ module KodeshView {
 		if (icons) {
 			dc.drawText(cx, h * 7 / 100, kodeshFont(), KodeshText.ICON_CANDLES, Gfx.TEXT_JUSTIFY_CENTER);
 		} else {
-			dc.drawText(cx, h * 8 / 100, textFont(), s[0], Gfx.TEXT_JUSTIFY_CENTER);
+			drawGreeting(dc, cx, h, s[0]);
 		}
 
-		drawDate(dc, cx, h * 20 / 100, now, s);
+		drawDate(dc, cx, h * Y_DATE / 100, now, s);
 
 		// Time, as big as the system allows; seconds optional, smaller, to its right.
 		var info = Gregorian.info(new Time.Moment(now), Time.FORMAT_SHORT);
@@ -110,16 +143,54 @@ module KodeshView {
 
 		// The one upcoming time.
 		var next = Kodesh.upcoming(now);
-		centredRow(dc, cx, h * 69 / 100, Kodesh.label(next[0]), Kodesh.formatTime(next[1], next[2]),
-			labelFont(), Gfx.FONT_MEDIUM, accent, white);
+		drawNext(dc, cx, h, Kodesh.label(next[0]), Kodesh.formatTime(next[1], next[2]), accent, white);
 
-		// Daf yomi: book icon + short name, or just the name in text mode.
-		if (icons) {
-			centredRow(dc, cx, h * 80 / 100, KodeshText.ICON_BOOK, s[2], kodeshFont(), textFont(), grey, grey);
-		} else {
-			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
-			dc.drawText(cx, h * 81 / 100, textFont(), s[2], Gfx.TEXT_JUSTIFY_CENTER);
+		drawDaf(dc, cx, h, s[2]);
+	}
+
+	// Greeting at the top (text labels). Too wide for a small screen: a smaller font (English).
+	// Returns how far it overflows its room (<= 0: it fits).
+	function drawGreeting(dc, cx as Number, size as Number, text as String) as Number {
+		var y = size * Y_GREETING / 100;
+		var f = textFont();
+		var w = dc.getTextWidthInPixels(text, f);
+		var r = room(size, y, dc.getFontHeight(f));
+		if (w > r && !Kodesh.isHebrew()) {
+			f = Gfx.FONT_XTINY;
+			w = dc.getTextWidthInPixels(text, f);
+			r = room(size, y, dc.getFontHeight(f));
 		}
+		dc.drawText(cx, y, f, text, Gfx.TEXT_JUSTIFY_CENTER);
+		return w - r;
+	}
+
+	// Daf yomi: book icon + name, or the name alone in text mode. A name too wide for the round
+	// screen (long English names with a 3-digit daf) drops the icon, then uses a smaller font.
+	// Returns how far the drawn row overflows its room (<= 0: it fits).
+	function drawDaf(dc, cx as Number, size as Number, text as String) as Number {
+		var grey = Gfx.COLOR_LT_GRAY;
+		var tf = textFont();
+		if (Kodesh.showIcons()) {
+			var y = size * Y_DAF / 100;
+			var kf = kodeshFont();
+			var r = room(size, y, maxHeight(dc, kf, tf));
+			var w = dc.getTextWidthInPixels(KodeshText.ICON_BOOK, kf) + ROW_GAP + dc.getTextWidthInPixels(text, tf);
+			if (w <= r) {
+				centredRow(dc, cx, y, KodeshText.ICON_BOOK, text, kf, tf, grey, grey);
+				return w - r;
+			}
+		}
+		var ty = size * Y_DAF_TEXT / 100;
+		var tw = dc.getTextWidthInPixels(text, tf);
+		var tr = room(size, ty, dc.getFontHeight(tf));
+		if (tw > tr && !Kodesh.isHebrew()) {
+			tf = Gfx.FONT_XTINY;
+			tw = dc.getTextWidthInPixels(text, tf);
+			tr = room(size, ty, dc.getFontHeight(tf));
+		}
+		dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
+		dc.drawText(cx, ty, tf, text, Gfx.TEXT_JUSTIFY_CENTER);
+		return tw - tr;
 	}
 
 	// Date row formats (KodeshDateFormat).
@@ -142,41 +213,80 @@ module KodeshView {
 	}
 
 	// The date row, top at y. Hebrew letters use the bundled font; digits always use a system font.
-	function drawDate(dc, cx as Number, y as Number, now as Number, s as Array) as Void {
+	// Too wide for the screen (wide system fonts): smaller fonts. Returns the overflow (<= 0: fits).
+	function drawDate(dc, cx as Number, y as Number, now as Number, s as Array) as Number {
 		var fmt = Kodesh.intProp("KodeshDateFormat", DATE_BOTH);
 		if (fmt == DATE_OFF) {
-			return;
+			return -1;
 		}
-		dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_TRANSPARENT);
+		var he = Kodesh.isHebrew();
 		var jf = textFont();
 		var cf = Gfx.FONT_TINY;
 		var mid = y + dc.getFontHeight(jf) / 2;
-		var centre = Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER;
+		// Parts left to right, and whether each is Hebrew-calendar text (bundled font in Hebrew).
+		var texts;
+		var jewishPart;
 		if (fmt == DATE_CIVIL_YEAR) {
-			dc.drawText(cx, mid, cf, civilDate(now, true), centre);
-			return;
+			texts = [civilDate(now, true)];
+			jewishPart = [false];
+		} else if (fmt != DATE_BOTH) {
+			texts = [s[(fmt == DATE_HEBREW_YEAR) ? 1 : 4]];
+			jewishPart = [true];
+		} else if (he) {
+			// Right-to-left: civil on the left, Hebrew on the right.
+			texts = [civilDate(now, false), "|", s[4]];
+			jewishPart = [false, false, true];
+		} else {
+			texts = [s[4], "|", civilDate(now, false)];
+			jewishPart = [true, false, false];
 		}
-		if (fmt != DATE_BOTH) {
-			dc.drawText(cx, mid, jf, s[(fmt == DATE_HEBREW_YEAR) ? 1 : 4], centre);
-			return;
-		}
-		// Both: Hebrew date first in reading order, then the civil one, as one centred group.
-		var jewish = s[4];
-		var civil = civilDate(now, false);
-		var sep = "|";
 		var gap = 8;
-		var jw = dc.getTextWidthInPixels(jewish, jf);
-		var cw = dc.getTextWidthInPixels(civil, cf);
-		var sw = dc.getTextWidthInPixels(sep, cf);
-		var x = cx - (jw + cw + sw + 2 * gap) / 2;
-		var he = Kodesh.isHebrew();
-		var vc = Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER;
-		// Right-to-left: civil on the left, Hebrew on the right.
-		dc.drawText(x, mid, he ? cf : jf, he ? civil : jewish, vc);
-		x += (he ? cw : jw) + gap;
-		dc.drawText(x, mid, cf, sep, vc);
-		x += sw + gap;
-		dc.drawText(x, mid, he ? jf : cf, he ? jewish : civil, vc);
+		var n = texts.size();
+		var total = 0;
+		var r = 0;
+		for (var pass = 0; pass < 2; pass++) {
+			total = gap * (n - 1);
+			for (var i = 0; i < n; i++) {
+				total += dc.getTextWidthInPixels(texts[i], jewishPart[i] ? jf : cf);
+			}
+			var boxH = maxHeight(dc, jf, cf);
+			r = room(cx * 2, mid - boxH / 2, boxH);
+			if (total <= r || pass == 1) {
+				break;
+			}
+			cf = Gfx.FONT_XTINY;
+			if (!he) {
+				jf = Gfx.FONT_XTINY;
+			}
+		}
+		dc.setColor(Gfx.COLOR_LT_GRAY, Gfx.COLOR_TRANSPARENT);
+		var x = cx - total / 2;
+		for (var i = 0; i < n; i++) {
+			var f = jewishPart[i] ? jf : cf;
+			dc.drawText(x, mid, f, texts[i], Gfx.TEXT_JUSTIFY_LEFT | Gfx.TEXT_JUSTIFY_VCENTER);
+			x += dc.getTextWidthInPixels(texts[i], f) + gap;
+		}
+		return total - r;
+	}
+
+	// The upcoming-time row: label + time, the time in a smaller font if the row is too wide.
+	// Returns the overflow (<= 0: fits).
+	function drawNext(dc, cx as Number, size as Number, label as String, value as String, labelColour, valueColour) as Number {
+		var y = size * Y_NEXT / 100;
+		var lf = labelFont();
+		var fonts = [Gfx.FONT_MEDIUM, Gfx.FONT_SMALL, Gfx.FONT_TINY];
+		var lw = dc.getTextWidthInPixels(label, lf) + ROW_GAP;
+		var vf = fonts[0];
+		var over = 0;
+		for (var i = 0; i < fonts.size(); i++) {
+			vf = fonts[i];
+			over = lw + dc.getTextWidthInPixels(value, vf) - room(size, y, maxHeight(dc, lf, vf));
+			if (over <= 0) {
+				break;
+			}
+		}
+		centredRow(dc, cx, y, label, value, lf, vf, labelColour, valueColour);
+		return over;
 	}
 
 	function drawSecondsText(dc, sec as Number) as Void {

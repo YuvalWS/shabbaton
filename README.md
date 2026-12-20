@@ -104,11 +104,22 @@ docker volume create ciq-sdk
 # One-time, interactive: accept Garmin's SDK agreement, sign in, download SDK + device files
 docker run --rm -it -v ciq-sdk:/root/.Garmin -v "${PWD}:/work" -w /work ciq-dev sh tools/docker/garmin-setup.sh
 .\tools\ciq.ps1 build [device]     # default fenix6xpro; -> bin/Shabbaton.prg
-.\tools\ciq.ps1 test      # unit tests in the headless simulator
+.\tools\ciq.ps1 test [device]      # unit and layout tests in the headless simulator
+.\tools\ciq.ps1 test-all  # the same on every watch in manifest.xml
 .\tools\ciq.ps1 export    # -> bin/Shabbaton.iq, the package for the Connect IQ Store
 ```
 
 A developer signing key (`developer_key.der`) is generated on first build and is git-ignored.
 Keep a backup of it: every store update must be signed with the same key.
+
+### Layout rule
+
+Every row of the Shabbat face must fit inside the round screen with its longest possible text.
+`source/kodesh/KodeshLayoutTests.mc` enforces this: it measures, with the face's own fonts and
+drawing functions, every date of a leap year in every date format (all Hebrew and civil months),
+every daf of the cycle, every label with the widest time ("12:59pm") and every greeting, in Hebrew
+and English, with icons and with text labels. Run `.\tools\ciq.ps1 test-all` after any change to
+the layout, fonts, strings or the device list, and before every store upload. A new row, setting
+value or string must be added to these tests.
 
 To install, copy `bin/Shabbaton.prg` to `GARMIN/APPS/` on the watch over USB.

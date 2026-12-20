@@ -33,8 +33,8 @@ module KodeshText {
 		"Keritot", "Meilah", "Kinnim", "Tamid", "Middot", "Niddah"];
 
 	// Index = HebCal.kodeshCode (1-7 Yom Tov, 8 Shabbat). Shown in text mode only.
-	const GREETING_HE = ["", "שנה טובה", "גמר חתימה טובה", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "שבת שלום"];
-	const GREETING_EN = ["", "Shana Tova", "Gmar Chatima Tova", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Shabbat Shalom"];
+	const GREETING_HE = ["", "שנה טובה", "חתימה טובה", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "שבת שלום"];
+	const GREETING_EN = ["", "Shana Tova", "Chatima Tova", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Shabbat Shalom"];
 
 	// Labels, indexed by Kodesh.NEXT_*: [shema, havdalah, candles].
 	const LABELS_HE = ["ק״ש", "הבדלה", "נרות"];
