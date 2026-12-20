@@ -42,6 +42,7 @@ All settings are in the Connect IQ app (or Garmin Express). The Shabbat settings
 | Setting | Options (default first) |
 |---|---|
 | Shabbat/Yom Tov face | on / off |
+| Always show the Shabbat face | off / on (for trying it out on a weekday) |
 | Language | Hebrew / English |
 | Labels | icons / text |
 | Seconds on the Shabbat face | off / on |
@@ -54,7 +55,6 @@ All settings are in the Connect IQ app (or Garmin Express). The Shabbat settings
 | Exit (havdalah) | tzeit 8.5° / 7.083° / N minutes after sunset / Rabbeinu Tam 72 min |
 | Diaspora | off (1-day Yom Tov) / on (2-day) |
 | Candle-lighting line on erev | on / off |
-| Always show the Shabbat face | off / on (for trying it out on a weekday) |
 
 Times are rounded to the safe side: candle lighting and sof zman shema are rounded down,
 the exit time is rounded up. In tests they match Hebcal to within a minute.
@@ -104,8 +104,9 @@ docker volume create ciq-sdk
 # One-time, interactive: accept Garmin's SDK agreement, sign in, download SDK + device files
 docker run --rm -it -v ciq-sdk:/root/.Garmin -v "${PWD}:/work" -w /work ciq-dev sh tools/docker/garmin-setup.sh
 .\tools\ciq.ps1 build [device]     # default fenix6xpro; -> bin/Shabbaton.prg
-.\tools\ciq.ps1 test [device]      # unit and layout tests in the headless simulator
-.\tools\ciq.ps1 test-all  # the same on every watch in manifest.xml
+.\tools\ciq.ps1 layout [device]    # unit + layout tests on a small build of the Shabbat code, ~20 s
+.\tools\ciq.ps1 test-all          # the tests on every watch in manifest.xml, in parallel, ~40 s
+.\tools\ciq.ps1 test [device]     # the same tests inside the whole face (slow: ~1 min per watch)
 .\tools\ciq.ps1 export    # -> bin/Shabbaton.iq, the package for the Connect IQ Store
 ```
 
@@ -115,11 +116,16 @@ Keep a backup of it: every store update must be signed with the same key.
 ### Layout rule
 
 Every row of the Shabbat face must fit inside the round screen with its longest possible text.
-`source/kodesh/KodeshLayoutTests.mc` enforces this: it measures, with the face's own fonts and
-drawing functions, every date of a leap year in every date format (all Hebrew and civil months),
-every daf of the cycle, every label with the widest time ("12:59pm") and every greeting, in Hebrew
-and English, with icons and with text labels. Run `.\tools\ciq.ps1 test-all` after any change to
-the layout, fonts, strings or the device list, and before every store upload. A new row, setting
-value or string must be added to these tests.
+`source/kodesh/KodeshLayoutTests.mc` enforces this, with the face's own fonts and drawing code:
+every date of a leap year in every date format (all Hebrew and civil months), the widest daf of
+every masechet, every label with the widest time ("12:59pm"), every greeting and the clock (with
+seconds), in Hebrew and English, with icons and with text labels. A row that would not fit drops
+to its short form or a smaller font (`KodeshView.drawDaf`, `drawDate`, `drawNext`, ...), and the
+test fails if even that does not fit.
+
+Run `.\tools\ciq.ps1 test-all` after any change to the layout, fonts, strings or the device list,
+and before every store upload. It tests one watch of each distinct screen size and set of system
+fonts (`tools/docker/device_groups.py`; `-Exact` tests every font file set) on a small build
+(`tools/layout`), all in parallel. A new row, setting value or string must be added to these tests.
 
 To install, copy `bin/Shabbaton.prg` to `GARMIN/APPS/` on the watch over USB.

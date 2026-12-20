@@ -30,15 +30,15 @@ function kodeshFits(logger as Test.Logger, what as String, over as Number) as Bo
 	return true;
 }
 
-// Runs f(hebrew, icons) for both languages and label styles, restoring the settings afterwards.
+// Runs f for both languages (and, if withLabels, both label styles), restoring the settings afterwards.
 (:debug)
-function kodeshForEachStyle(logger as Test.Logger, f as Method) as Boolean {
+function kodeshForEachStyle(logger as Test.Logger, f as Method, withLabels as Boolean) as Boolean {
 	var oldLang = App.Properties.getValue("KodeshLanguage");
 	var oldLabels = App.Properties.getValue("KodeshLabels");
 	var oldFmt = App.Properties.getValue("KodeshDateFormat");
 	var ok = true;
 	for (var lang = 0; lang < 2; lang++) {
-		for (var labels = 0; labels < 2; labels++) {
+		for (var labels = 0; labels < (withLabels ? 2 : 1); labels++) {
 			App.Properties.setValue("KodeshLanguage", lang);
 			App.Properties.setValue("KodeshLabels", labels);
 			ok = f.invoke(logger) && ok;
@@ -86,18 +86,34 @@ function kodeshCheckDates(logger as Test.Logger) as Boolean {
 	return ok;
 }
 
-// Every daf of the cycle, drawn by the face's own drawDaf (which shrinks a row that would not fit).
+// Every masechet at its widest daf, drawn by the face's own drawDaf (which switches to the short
+// name if needed). The widest page of a masechet is found by measuring the page numbers once
+// (the name is the same for all of its pages), so the whole cycle is covered without drawing 2711 rows.
 (:debug)
 function kodeshCheckDaf(logger as Test.Logger) as Boolean {
 	var dc = kodeshTestDc();
 	var size = Sys.getDeviceSettings().screenHeight;
 	var he = Kodesh.isHebrew();
+	var tf = KodeshView.textFont();
+	var pageW = new [DafYomi.maxPage() + 1];
+	for (var p = 2; p < pageW.size(); p++) {
+		pageW[p] = dc.getTextWidthInPixels(KodeshText.gematriaOrNumber(p, he), tf);
+	}
 	var worst = -999;
 	for (var j = 0; j < DafYomi.BLATT.size(); j++) {
-		var offset = (j == 36) ? 21 : (j == 37) ? 24 : (j == 38) ? 32 : 0;
+		var offset = DafYomi.offsetOf(j);
+		var widest = 2;
 		for (var daf = 2; daf <= DafYomi.BLATT[j]; daf++) {
-			var text = KodeshText.daf([j, daf + offset], he);
-			var over = KodeshView.drawDaf(dc, size / 2, size, text);
+			if (pageW[daf + offset] > pageW[widest + offset]) {
+				widest = daf;
+			}
+		}
+		// The widest page, and the last page (the most digits / longest numeral).
+		var picks = [widest, DafYomi.BLATT[j]];
+		for (var k = 0; k < 2; k++) {
+			var d = [j, picks[k] + offset];
+			var text = KodeshText.daf(d, he);
+			var over = KodeshView.drawDaf(dc, size / 2, size, text, KodeshText.dafShort(d, he));
 			if (over > worst) {
 				worst = over;
 			}
@@ -134,15 +150,46 @@ function kodeshCheckLabels(logger as Test.Logger) as Boolean {
 
 (:test)
 function kodeshLayoutDatesFit(logger as Test.Logger) as Boolean {
-	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckDates));
+	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckDates), false);
 }
 
 (:test)
 function kodeshLayoutDafFits(logger as Test.Logger) as Boolean {
-	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckDaf));
+	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckDaf), true);
 }
 
 (:test)
 function kodeshLayoutLabelsFit(logger as Test.Logger) as Boolean {
-	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckLabels));
+	return kodeshForEachStyle(logger, new Lang.Method($, :kodeshCheckLabels), true);
+}
+
+// The clock in its font: every digit pair, with and without seconds, 1 to 2 digit hours.
+(:debug)
+function kodeshCheckClock(logger as Test.Logger) as Boolean {
+	var dc = kodeshTestDc();
+	var size = Sys.getDeviceSettings().screenHeight;
+	var worst = -999;
+	for (var digit = 0; digit < 10; digit++) {
+		var d = digit.toString();
+		for (var sec = 0; sec < 2; sec++) {
+			var times = [d + d + ":" + d + d, d + ":" + d + d];
+			for (var i = 0; i < 2; i++) {
+				var font = KodeshView.clockFont(dc, size, times[i], sec == 1);
+				var over = KodeshView.clockOverflow(dc, size, times[i], sec == 1, font);
+				if (over > worst) {
+					worst = over;
+				}
+				if (!kodeshFits(logger, "clock " + times[i] + (sec == 1 ? " with seconds" : ""), over)) {
+					return false;
+				}
+			}
+		}
+	}
+	logger.debug("clock: tightest " + (-worst) + "px to spare");
+	return true;
+}
+
+(:test)
+function kodeshLayoutClockFits(logger as Test.Logger) as Boolean {
+	return kodeshCheckClock(logger);
 }

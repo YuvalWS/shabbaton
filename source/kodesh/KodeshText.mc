@@ -32,6 +32,14 @@ module KodeshText {
 		"Avodah Zarah", "Horayot", "Zevachim", "Menachot", "Chullin", "Bechorot", "Arachin", "Temurah",
 		"Keritot", "Meilah", "Kinnim", "Tamid", "Middot", "Niddah"];
 
+	// English short names and initials, for when the full name does not fit next to the book icon.
+	const MASECHTOT_EN_SHORT = [
+		"Ber'", "Shab'", "Eruv'", "Pes'", "Shek'", "Yoma", "Suk'", "Beitz'", "RH",
+		"Taan'", "Meg'", "MK", "Chag'", "Yev'", "Ket'", "Ned'", "Nazir", "Sotah",
+		"Git'", "Kid'", "BK", "BM", "BB", "Sanh'", "Mak'", "Shev'",
+		"AZ", "Hor'", "Zev'", "Men'", "Chul'", "Bech'", "Arach'", "Tem'",
+		"Ker'", "Meil'", "Kin'", "Tamid", "Mid'", "Nid'"];
+
 	// Index = HebCal.kodeshCode (1-7 Yom Tov, 8 Shabbat). Shown in text mode only.
 	const GREETING_HE = ["", "שנה טובה", "חתימה טובה", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "חג שמח", "שבת שלום"];
 	const GREETING_EN = ["", "Shana Tova", "Chatima Tova", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Chag Sameach", "Shabbat Shalom"];
@@ -82,11 +90,24 @@ module KodeshText {
 		return h[2] + " " + monthEn + (withYear ? " " + h[0] : "");
 	}
 
+	// A page number as the face prints it: Hebrew numeral or plain digits.
+	function gematriaOrNumber(n as Number, hebrew as Boolean) as String {
+		return hebrew ? gematria(n) : n.toString();
+	}
+
 	// daf = [masechetIndex, daf].
 	function daf(d as Array<Number>, hebrew as Boolean) as String {
 		if (hebrew) {
 			return MASECHTOT_HE[d[0]] + " " + gematria(d[1]);
 		}
 		return MASECHTOT_EN[d[0]] + " " + d[1];
+	}
+
+	// Same, with the short English name (Hebrew names are already short).
+	function dafShort(d as Array<Number>, hebrew as Boolean) as String {
+		if (hebrew) {
+			return daf(d, true);
+		}
+		return MASECHTOT_EN_SHORT[d[0]] + " " + d[1];
 	}
 }

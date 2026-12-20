@@ -1,0 +1,9 @@
+# Small project for the layout tests (tools/docker/ciq.sh layout): only the Shabbat code, its font,
+# its default settings, plus a stub app. Small on purpose: pushing the program into the simulator takes
+# about 1 s per 30 KB. It builds in a few seconds instead of the ~30 s of the
+# whole face, so every watch can be tested quickly. Paths are relative to this file.
+# The manifest is generated from ../../manifest.xml by ciq.sh (same watches, entry LayoutApp).
+project.manifest = ../../bin/layout/manifest.xml
+base.sourcePath = ../../source/kodesh;stub
+# properties.xml is copied into resources/ by ciq.sh (the settings screen and its strings are not needed).
+base.resourcePath = resources

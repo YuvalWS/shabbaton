@@ -253,7 +253,7 @@ module Kodesh {
 	}
 
 	// Per-display-day strings and times:
-	// [greeting, hebrewDate, daf, shemaTime(sec), hebrewDateNoYear]  (logical order, as the text engine expects).
+	// [greeting, hebrewDate, daf, shemaTime(sec), hebrewDateNoYear, dafShort]  (logical order, as the text engine expects).
 	function display(now as Number) as Array {
 		var dd = displayDay(now);
 		// Daf yomi follows the civil date (changes at midnight) unless set to follow the Hebrew date.
@@ -264,12 +264,14 @@ module Kodesh {
 		var he = isHebrew();
 		var h = HebCal.fromFixed(dd);
 		var leap = HebCal.isLeapYear(h[0]);
+		var dafPage = DafYomi.forFixed(dafDay);
 		mDisplay = [
 			(he ? KodeshText.GREETING_HE : KodeshText.GREETING_EN)[HebCal.kodeshCode(dd, isDiaspora())],
 			KodeshText.hebrewDate(h, he, leap, true),
-			KodeshText.daf(DafYomi.forFixed(dafDay), he),
+			KodeshText.daf(dafPage, he),
 			Zmanim.sofZmanShema(dd, mLat, mLon, intProp("KodeshShemaOpinion", 0) == 1),
-			KodeshText.hebrewDate(h, he, leap, false)
+			KodeshText.hebrewDate(h, he, leap, false),
+			KodeshText.dafShort(dafPage, he)
 		];
 		mDisplayDay = dd;
 		mDisplayDafDay = dafDay;

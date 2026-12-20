@@ -17,6 +17,7 @@ module KodeshView {
 	const Y_NEXT = 69;
 	const Y_DAF = 80;
 	const Y_DAF_TEXT = 81;
+	const Y_TIME = 50; // centre of the clock
 
 	var mKodeshFont = null;
 
@@ -83,6 +84,29 @@ module KodeshView {
 		return (a > b) ? a : b;
 	}
 
+	// How far the clock (plus the seconds, if shown) overflows the round screen in this font (<= 0: fits).
+	// The digits fill their font box, so the whole box height is what must fit.
+	function clockOverflow(dc, size as Number, time as String, showSec as Boolean, font) as Number {
+		var w = dc.getTextWidthInPixels(time, font);
+		if (showSec) {
+			w += 4 + dc.getTextWidthInPixels("88", Gfx.FONT_SMALL) + 2;
+		}
+		var fh = dc.getFontHeight(font);
+		var top = size * Y_TIME / 100 - fh / 2;
+		return w - room(size, top - fh / 2, fh * 2);
+	}
+
+	// The biggest number font in which the clock fits.
+	function clockFont(dc, size as Number, time as String, showSec as Boolean) {
+		var fonts = [Gfx.FONT_NUMBER_THAI_HOT, Gfx.FONT_NUMBER_HOT, Gfx.FONT_NUMBER_MEDIUM, Gfx.FONT_NUMBER_MILD];
+		for (var i = 0; i < fonts.size() - 1; i++) {
+			if (clockOverflow(dc, size, time, showSec, fonts[i]) <= 0) {
+				return fonts[i];
+			}
+		}
+		return fonts[fonts.size() - 1];
+	}
+
 	// Centre a label + value pair as one group. Returns the group's width.
 	function centredRow(dc, cx as Number, y as Number, label as String, value as String, labelFont, valueFont, labelColour, valueColour) as Number {
 		var gap = ROW_GAP;
@@ -102,7 +126,6 @@ module KodeshView {
 		var s = Kodesh.display(now);
 		var icons = Kodesh.showIcons();
 		var white = Gfx.COLOR_WHITE;
-		var grey = Gfx.COLOR_LT_GRAY;
 		var accent = (gThemeColour != null) ? gThemeColour : white;
 
 		dc.setColor(white, Gfx.COLOR_BLACK);
@@ -122,9 +145,9 @@ module KodeshView {
 		var info = Gregorian.info(new Time.Moment(now), Time.FORMAT_SHORT);
 		var ft = App.getApp().getFormattedTime(info.hour, info.min);
 		var time = ft[:hour] + ":" + ft[:min];
-		var timeFont = Gfx.FONT_NUMBER_THAI_HOT;
-		var timeY = h * 50 / 100;
 		var showSec = Kodesh.boolProp("KodeshShowSeconds", false);
+		var timeFont = clockFont(dc, h, time, showSec);
+		var timeY = h * Y_TIME / 100;
 		var tw = dc.getTextWidthInPixels(time, timeFont);
 		var timeX = cx;
 		mSecRect = null;
@@ -145,7 +168,7 @@ module KodeshView {
 		var next = Kodesh.upcoming(now);
 		drawNext(dc, cx, h, Kodesh.label(next[0]), Kodesh.formatTime(next[1], next[2]), accent, white);
 
-		drawDaf(dc, cx, h, s[2]);
+		drawDaf(dc, cx, h, s[2], s[5]);
 	}
 
 	// Greeting at the top (text labels). Too wide for a small screen: a smaller font (English).
@@ -165,32 +188,29 @@ module KodeshView {
 	}
 
 	// Daf yomi: book icon + name, or the name alone in text mode. A name too wide for the round
-	// screen (long English names with a 3-digit daf) drops the icon, then uses a smaller font.
+	// screen (long English names with a 3-digit daf) is replaced by its short form or initials.
 	// Returns how far the drawn row overflows its room (<= 0: it fits).
-	function drawDaf(dc, cx as Number, size as Number, text as String) as Number {
-		var grey = Gfx.COLOR_LT_GRAY;
+	function drawDaf(dc, cx as Number, size as Number, full as String, short as String) as Number {
 		var tf = textFont();
-		if (Kodesh.showIcons()) {
-			var y = size * Y_DAF / 100;
-			var kf = kodeshFont();
-			var r = room(size, y, maxHeight(dc, kf, tf));
-			var w = dc.getTextWidthInPixels(KodeshText.ICON_BOOK, kf) + ROW_GAP + dc.getTextWidthInPixels(text, tf);
-			if (w <= r) {
-				centredRow(dc, cx, y, KodeshText.ICON_BOOK, text, kf, tf, grey, grey);
-				return w - r;
-			}
+		var kf = kodeshFont();
+		var icons = Kodesh.showIcons();
+		var y = size * (icons ? Y_DAF : Y_DAF_TEXT) / 100;
+		var r = icons ? room(size, y, maxHeight(dc, kf, tf)) : room(size, y, dc.getFontHeight(tf));
+		var extra = icons ? dc.getTextWidthInPixels(KodeshText.ICON_BOOK, kf) + ROW_GAP : 0;
+		var text = full;
+		var over = extra + dc.getTextWidthInPixels(text, tf) - r;
+		if (over > 0) {
+			text = short;
+			over = extra + dc.getTextWidthInPixels(text, tf) - r;
 		}
-		var ty = size * Y_DAF_TEXT / 100;
-		var tw = dc.getTextWidthInPixels(text, tf);
-		var tr = room(size, ty, dc.getFontHeight(tf));
-		if (tw > tr && !Kodesh.isHebrew()) {
-			tf = Gfx.FONT_XTINY;
-			tw = dc.getTextWidthInPixels(text, tf);
-			tr = room(size, ty, dc.getFontHeight(tf));
+		var grey = Gfx.COLOR_LT_GRAY;
+		if (icons) {
+			centredRow(dc, cx, y, KodeshText.ICON_BOOK, text, kf, tf, grey, grey);
+		} else {
+			dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
+			dc.drawText(cx, y, tf, text, Gfx.TEXT_JUSTIFY_CENTER);
 		}
-		dc.setColor(grey, Gfx.COLOR_TRANSPARENT);
-		dc.drawText(cx, ty, tf, text, Gfx.TEXT_JUSTIFY_CENTER);
-		return tw - tr;
+		return over;
 	}
 
 	// Date row formats (KodeshDateFormat).

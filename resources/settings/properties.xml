@@ -20,6 +20,7 @@
 	<property id="KodeshShowCandles" type="boolean">true</property>
 
 	<property id="AppVersion" type="string">2.7.1</property>
+	<property id="ShabbatonVersion" type="string">0.1.5</property>
 
 	<property id="Theme" type="number">0</property>
 

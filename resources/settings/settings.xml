@@ -5,6 +5,9 @@
 		<setting propertyKey="@Properties.KodeshEnabled" title="@Strings.KodeshEnabledTitle">
 			<settingConfig type="boolean"/>
 		</setting>
+		<setting propertyKey="@Properties.KodeshAlways" title="@Strings.KodeshAlwaysTitle">
+			<settingConfig type="boolean"/>
+		</setting>
 		<setting propertyKey="@Properties.KodeshLanguage" title="@Strings.KodeshLanguageTitle">
 			<settingConfig type="list">
 				<listEntry value="0">@Strings.KodeshHebrew</listEntry>
@@ -87,9 +90,6 @@
 		</setting>
 		<setting propertyKey="@Properties.KodeshExitMinutes" title="@Strings.KodeshExitMinutesTitle">
 			<settingConfig type="numeric" min="0" max="120"/>
-		</setting>
-		<setting propertyKey="@Properties.KodeshAlways" title="@Strings.KodeshAlwaysTitle">
-			<settingConfig type="boolean"/>
 		</setting>
 	</group>
 
@@ -261,9 +261,12 @@
 				<listEntry value="2">@Strings.Hidden</listEntry>
 			</settingConfig>
 		</setting>
+		<setting propertyKey="@Properties.AppVersion" title="@Strings.AppVersionTitle">
+			<settingConfig type="alphaNumeric" readonly="true"/>
+		</setting>
 	</group>
 
-	<setting propertyKey="@Properties.AppVersion" title="@Strings.AppVersionTitle">
+	<setting propertyKey="@Properties.ShabbatonVersion" title="@Strings.ShabbatonVersionTitle">
 		<settingConfig type="alphaNumeric" readonly="true"/>
 	</setting>
 

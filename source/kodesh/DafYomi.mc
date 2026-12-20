@@ -18,6 +18,23 @@ module DafYomi {
 		73
 	];
 
+	// Kinnim, Tamid and Middot continue Meilah's pagination.
+	function offsetOf(j as Number) as Number {
+		return (j == 36) ? 21 : (j == 37) ? 24 : (j == 38) ? 32 : 0;
+	}
+
+	// The highest page number printed in any masechet.
+	function maxPage() as Number {
+		var m = 0;
+		for (var j = 0; j < BLATT.size(); j++) {
+			var p = BLATT[j] + offsetOf(j);
+			if (p > m) {
+				m = p;
+			}
+		}
+		return m;
+	}
+
 	// Returns [masechetIndex, daf].
 	function forFixed(fixed as Number) as Array<Number> {
 		var dno = (fixed - CYCLE_START) % CYCLE_DAYS;
@@ -29,11 +46,7 @@ module DafYomi {
 			total += BLATT[j] - 1;
 			if (dno < total) {
 				var daf = BLATT[j] + 1 - (total - dno);
-				// Kinnim, Tamid and Middot continue Meilah's pagination.
-				if (j == 36) { daf += 21; }
-				else if (j == 37) { daf += 24; }
-				else if (j == 38) { daf += 32; }
-				return [j, daf];
+				return [j, daf + offsetOf(j)];
 			}
 		}
 		return [0, 2]; // Unreachable.
